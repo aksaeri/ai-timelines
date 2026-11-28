@@ -91,13 +91,6 @@
   .method p { margin: 0 0 10px; }
   footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-  @media (max-width: 760px) {
-    .axis-row, .prow { grid-template-columns: 130px 1fr 64px; }
-    .who .m { -webkit-line-clamp: 1; }
-    .who .n { font-size: 13px; }
-    .detail { padding-left: 14px; }
-    h1 { font-size: 26px; }
-  }
 </style>
 </head>
 <body>
@@ -108,17 +101,19 @@
   <div class="controls">
     <span class="lab">View</span>
     <div class="seg" id="viewSeg" role="group" aria-label="Choose view">
-      <button type="button" data-view="people" aria-pressed="true">Each person</button>
-      <button type="button" data-view="cdf" aria-pressed="false">Medians: cumulative (CDF)</button>
-      <button type="button" data-view="pdf" aria-pressed="false">Medians: density (PDF)</button>
+      <button type="button" data-view="people" aria-pressed="true"><span class="lg-t">Each person</span><span class="sm-t">People</span></button>
+      <button type="button" data-view="cdf" aria-pressed="false"><span class="lg-t">Medians: cumulative (CDF)</span><span class="sm-t">CDF</span></button>
+      <button type="button" data-view="pdf" aria-pressed="false"><span class="lg-t">Medians: density (PDF)</span><span class="sm-t">PDF</span></button>
     </div>
     <span class="lab" id="sortLab" style="margin-left:12px">Sort by</span>
     <div class="seg" id="sortSeg" role="group" aria-label="Sort rows">
-      <button type="button" data-sort="date" aria-pressed="true">When they said it</button>
-      <button type="button" data-sort="median" aria-pressed="false">Median year</button>
+      <button type="button" data-sort="date" aria-pressed="true"><span class="lg-t">When they said it</span><span class="sm-t">Date said</span></button>
+      <button type="button" data-sort="median" aria-pressed="false"><span class="lg-t">Median year</span><span class="sm-t">Median</span></button>
     </div>
   </div>
-  <div class="legend" aria-hidden="true">
+  <details class="legend-wrap" id="legendWrap">
+    <summary>How to read the chart</summary>
+  <div class="legend" >
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#17879B"/></svg>Median (the 50/50 year), said outright</span>
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#17879B" stroke-width="2.5"/></svg>Median, converted from “in N years”</span>
     <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke="#5FAFBE" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="5" r="3" fill="#5FAFBE"/><circle cx="32" cy="5" r="3" fill="#5FAFBE"/></svg>10%–90%</span>
@@ -126,16 +121,20 @@
     <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#0F5C6B"/></svg>Chance by a date</span>
     <span><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#6B6B6B" stroke-width="2"/></svg>When they said it</span>
   </div>
+  </details>
 
   <div class="chart" id="chart"></div>
   <div class="agg" id="agg" hidden></div>
   <div id="tip" role="tooltip"></div>
+  <dialog id="sheet" aria-labelledby="sheetName"><div class="sheet-body" id="sheetBody"></div></dialog>
 
+  <section class="tablesec">
   <h2>All the numbers, with the quotes</h2>
   <table id="tbl">
     <thead><tr><th>Person</th><th>Milestone</th><th class="q" title="Year by which they give a 10% chance">10%</th><th class="q" title="Year by which they give a 25% chance">25%</th><th class="q" title="The year they think it is as likely as not to have happened by">Median</th><th class="q" title="Year by which they give a 75% chance">75%</th><th class="q" title="Year by which they give a 90% chance">90%</th><th>Their view in one line</th></tr></thead>
     <tbody></tbody>
   </table>
+  </section>
 
   <h2>How this was made</h2>
   <div class="method" id="method"></div>
@@ -159,7 +158,7 @@ const monthYear = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB',
 const slug = name => name.toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const BASIS = { stated: 'said outright', converted: 'converted from a relative figure (“in N years”, “a decade”) using the episode date', interpolated: 'interpolated between two of their own figures' };
 
-let DATA = null, SORT = 'date', VIEW = 'people', OPEN = new Set(), FOCUS = null;
+let DATA = null, SORT = 'date', VIEW = 'people', FOCUS = null;
 
 // ---------- URL state: ?person=dario-amodei&sort=median&view=cdf ----------
 function readUrl() {
@@ -168,16 +167,16 @@ function readUrl() {
   if (['people', 'cdf', 'pdf'].includes(q.get('view'))) VIEW = q.get('view');
   const person = q.get('person');
   if (person && DATA.people.some(p => slug(p.name) === person)) {
-    FOCUS = person; OPEN.add(person); VIEW = 'people';
+    FOCUS = person;
   }
 }
 function writeUrl() {
   const q = new URLSearchParams();
   if (VIEW !== 'people') q.set('view', VIEW);
   if (SORT !== 'date') q.set('sort', SORT);
-  if (VIEW === 'people' && FOCUS && OPEN.has(FOCUS)) q.set('person', FOCUS);
+  if (FOCUS) q.set('person', FOCUS);
   const s = q.toString();
-  history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  history.replaceState(history.state, '', location.pathname + (s ? '?' + s : ''));
 }
 const personUrl = p => `${location.origin}${location.pathname}?person=${slug(p.name)}`;
 
@@ -254,34 +253,80 @@ function excerptsHtml(p) {
     <div class="ctx">${esc(e.context)}</div></li>`).join('')}</ul>`;
 }
 
-function detailHtml(p) {
-  const s = slug(p.name);
-  const def = p.definition && p.definition.toLowerCase() !== p.milestone.toLowerCase()
-    ? `<p class="def"><span class="k">Their definition</span> ${esc(p.definition)}</p>` : '';
-  return `<div class="detail" id="${s}-d">
-    <p class="bio">${logoHtml(p, 20)}<span><b>${esc(p.name)}</b>${p.org ? ` · ${esc(p.org)}` : ''}. ${esc(p.bio)}</span></p>
-    <p class="def"><span class="k">Milestone</span> ${esc(p.milestone)}</p>${def}
-    <p>${esc(p.summary)}</p>
-    <p class="note">${esc(p.note)} Said ${esc(monthYear(p.as_of))}.</p>
-    <p class="link"><a href="${esc(personUrl(p))}">Link to this estimate</a> <button type="button" class="copy" data-url="${esc(personUrl(p))}">Copy link</button></p>
-    ${excerptsHtml(p)}</div>`;
+function numbersHtml(p) {
+  const cells = [['p10', '10%'], ['p25', '25%'], ['p50', 'Median'], ['p75', '75%'], ['p90', '90%']].map(([k, lab]) => {
+    const v = p.pct[k];
+    const val = v ? `<b class="${v.b}">${fmtY(v.y)}</b>` : '<b class="none">–</b>';
+    const how = v ? (v.b === 'stated' ? 'said outright' : v.b === 'converted' ? 'converted' : 'interpolated') : 'not given';
+    return `<div class="nc${k === 'p50' ? ' mid' : ''}"><span>${lab}</span>${val}<small>${how}</small></div>`;
+  }).join('');
+  return `<div class="nums" role="group" aria-label="Their estimate, by chance of having happened">${cells}</div>`;
 }
+function sheetHtml(p) {
+  const def = p.definition && p.definition.toLowerCase() !== p.milestone.toLowerCase()
+    ? `<p class="kv"><span class="k">Their definition</span>${esc(p.definition)}</p>` : '';
+  const hasNums = Object.keys(p.pct).length;
+  return `<header class="sh-head">
+      <div class="sh-id">${logoHtml(p, 28)}<div><h2 id="sheetName">${esc(p.name)}${p.secondhand ? ' <span class="tag">second-hand</span>' : ''}</h2>${p.org ? `<div class="sh-org">${esc(p.org)}</div>` : ''}</div></div>
+      <button type="button" class="sh-close" aria-label="Close">×</button>
+    </header>
+    <p class="sh-bio">${esc(p.bio)}</p>
+    <p class="sh-sum">${esc(p.summary)}</p>
+    ${hasNums ? numbersHtml(p) : ''}
+    <div class="sh-plot"><div class="sh-axis">${axisHtml()}</div><div class="plotcell">${gridSvg()}<div class="marks">${marksHtml(p)}</div></div></div>
+    <p class="kv"><span class="k">Milestone</span>${esc(p.milestone)}</p>${def}
+    <p class="kv"><span class="k">How the numbers were got</span>${esc(p.note)} Said ${esc(monthYear(p.as_of))}.</p>
+    <h3 class="sh-q">${p.excerpts.length === 1 ? 'The quote' : `The ${p.excerpts.length} quotes`}</h3>
+    ${excerptsHtml(p)}
+    <p class="sh-link"><button type="button" class="copy" data-url="${esc(personUrl(p))}">Copy link to this estimate</button></p>`;
+}
+
+// ---------- the sheet: a modal on desktop, a bottom sheet on phones ----------
+const sheet = document.getElementById('sheet');
+function openSheet(s, push = true) {
+  const p = DATA.people.find(x => slug(x.name) === s); if (!p) return;
+  FOCUS = s;
+  document.getElementById('sheetBody').innerHTML = sheetHtml(p);
+  if (push) history.pushState({ sheet: s }, '', personUrl(p).replace(location.origin, '') + (VIEW !== 'people' || SORT !== 'date' ? '' : ''));
+  writeUrl();
+  if (!sheet.open) sheet.showModal();
+  document.getElementById('sheetBody').scrollTop = 0;
+  document.querySelectorAll('.prow.hl').forEach(r => r.classList.remove('hl'));
+  document.getElementById(s)?.classList.add('hl');
+}
+function closeSheet(fromHistory = false) {
+  if (!sheet.open) return;
+  const s = FOCUS;
+  sheet.close();
+  FOCUS = null;
+  if (!fromHistory && history.state && history.state.sheet) history.back(); else writeUrl();
+  document.getElementById(s)?.focus({ preventScroll: true });
+}
+sheet.addEventListener('click', e => {
+  if (e.target === sheet || e.target.closest('.sh-close')) { closeSheet(); return; }
+  const c = e.target.closest('button.copy');
+  if (c) navigator.clipboard?.writeText(c.dataset.url).then(() => { c.textContent = 'Link copied'; setTimeout(() => { c.textContent = 'Copy link to this estimate'; }, 1600); });
+});
+sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
+addEventListener('popstate', () => {
+  const s = new URLSearchParams(location.search).get('person');
+  if (s && DATA.people.some(p => slug(p.name) === s)) openSheet(s, false); else closeSheet(true);
+});
 
 // ---------- per-person chart ----------
 function renderChart() {
   const el = document.getElementById('chart');
   let h = `<div class="axis-row"><div class="h">Person · milestone</div><div style="position:relative">${axisHtml()}</div><div class="h r">Median</div></div>`;
   for (const p of sorted()) {
-    const s = slug(p.name), open = OPEN.has(s);
+    const s = slug(p.name);
     const m = p.pct.p50;
     const saidOn = `<span class="said-on">said ${esc(monthYear(p.as_of))}</span>`;
     const medCell = m ? `<div class="med ${m.b === 'converted' ? 'conv' : ''}">${fmtY(m.y)}${saidOn}</div>` : `<div class="med none">–${saidOn}</div>`;
-    h += `<div class="prow${FOCUS === s ? ' hl' : ''}" id="${s}" tabindex="0" role="button" aria-expanded="${open}" aria-controls="${s}-d" data-id="${s}" data-tip="${esc(p.summary)}">
+    h += `<div class="prow${FOCUS === s ? ' hl' : ''}" id="${s}" tabindex="0" role="button" aria-haspopup="dialog" data-id="${s}" data-tip="${esc(p.summary)}">
       <div class="who"><div class="n">${logoHtml(p)}<span>${esc(p.name)}</span>${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</div><div class="m" title="${esc(p.milestone)}">${esc(p.milestone)}</div></div>
       <div class="plotcell">${gridSvg()}<div class="marks">${marksHtml(p)}</div></div>
       ${medCell}
     </div>`;
-    if (open) h += detailHtml(p);
   }
   el.innerHTML = h;
 }
@@ -294,12 +339,14 @@ function medianSet() {
 function renderAgg() {
   const el = document.getElementById('agg');
   const ms = medianSet(), n = ms.length;
-  const W = 1000, H = 400, L = 64, R = 24, T = 24, B = 92;
+  const W = Math.max(300, Math.round(el.clientWidth || 1000) - 8), narrow = W < 600;
+  const H = narrow ? 300 : 400, L = narrow ? 40 : 64, R = narrow ? 10 : 24, T = 24, B = narrow ? 84 : 92;
+  const step = narrow ? 10 : 5, fs = narrow ? 12 : 14;
   const sx = y => L + (Math.max(X0, Math.min(X1, y)) - X0) / (X1 - X0) * (W - L - R);
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${VIEW === 'cdf' ? 'Cumulative share of people whose median falls by each year' : 'Smoothed density of people’s medians by year'}">`;
-  for (let y = 2025; y <= X1; y += 5) {
+  for (let y = 2025; y <= X1; y += step) {
     svg += `<line x1="${sx(y)}" y1="${T}" x2="${sx(y)}" y2="${H - B}" stroke="${C.line}"/>`;
-    svg += `<text x="${sx(y)}" y="${H - B + 22}" font-size="14" fill="${C.muted}" text-anchor="middle">${y}</text>`;
+    svg += `<text x="${sx(y)}" y="${H - B + 22}" font-size="${fs}" fill="${C.muted}" text-anchor="middle">${y}</text>`;
   }
   svg += `<line x1="${sx(TODAY)}" y1="${T}" x2="${sx(TODAY)}" y2="${H - B}" stroke="${C.muted}" stroke-dasharray="3,3"/>`;
   svg += `<text x="${sx(TODAY)}" y="${T - 8}" font-size="11" fill="${C.muted}" text-anchor="middle">today</text>`;
@@ -308,7 +355,7 @@ function renderAgg() {
   if (VIEW === 'cdf') {
     for (const v of [0, 0.25, 0.5, 0.75, 1]) {
       svg += `<line x1="${L}" y1="${sy(v)}" x2="${W - R}" y2="${sy(v)}" stroke="${C.line}"/>`;
-      svg += `<text x="${L - 10}" y="${sy(v) + 5}" font-size="13" fill="${C.muted}" text-anchor="end">${v * 100}%</text>`;
+      svg += `<text x="${L - 8}" y="${sy(v) + 5}" font-size="${fs - 1}" fill="${C.muted}" text-anchor="end">${v * 100}%</text>`;
     }
     let d = `M${sx(X0)},${sy(0)}`;
     ms.forEach((m, i) => { d += ` H${sx(m.y)} V${sy((i + 1) / n)}`; });
@@ -345,7 +392,7 @@ function renderAgg() {
   }
   svg += '</svg>';
   el.innerHTML = `<p class="aghead">${VIEW === 'cdf' ? 'Share of people whose median falls by each year' : 'Where people’s medians fall'}</p>${svg}
-    <p class="agcap">${esc(caption)} Each dot under the axis is one person: filled if they said the year outright, hollow if it was converted. Click a dot to see their estimate.</p>
+    <p class="agcap">${esc(caption)} Each dot under the axis is one person: filled if they said the year outright, hollow if it was converted. Click or tap a dot to see their estimate.</p>
     <p class="agwarn">This shows the spread of ${n} people’s central guesses. It isn’t a combined forecast. The milestones differ from person to person, and the ${DATA.people.length - n} people who gave no median are left out.</p>`;
 }
 
@@ -364,10 +411,10 @@ function renderTable() {
 function render() {
   const people = VIEW === 'people';
   document.getElementById('chart').hidden = !people;
-  document.querySelector('.legend').hidden = !people;
+  document.getElementById('legendWrap').hidden = !people;
   document.getElementById('agg').hidden = people;
-  document.getElementById('sortSeg').style.visibility = people ? 'visible' : 'hidden';
-  document.getElementById('sortLab').style.visibility = people ? 'visible' : 'hidden';
+  document.getElementById('sortSeg').hidden = !people;
+  document.getElementById('sortLab').hidden = !people;
   document.querySelectorAll('#viewSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
   document.querySelectorAll('#sortSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === SORT)));
   if (people) renderChart(); else renderAgg();
@@ -385,33 +432,17 @@ document.getElementById('sortSeg').addEventListener('click', e => {
   SORT = b.dataset.sort; render();
 });
 const chart = document.getElementById('chart');
-function toggle(row) {
-  const s = row.dataset.id;
-  if (OPEN.has(s)) { OPEN.delete(s); if (FOCUS === s) FOCUS = null; }
-  else { OPEN.add(s); FOCUS = s; }
-  renderChart(); writeUrl();
-  const again = document.getElementById(s); if (again) again.focus({ preventScroll: true });
-}
-chart.addEventListener('click', e => {
-  const c = e.target.closest('button.copy');
-  if (c) {
-    navigator.clipboard?.writeText(c.dataset.url).then(() => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy link'; }, 1500); });
-    return;
-  }
-  if (e.target.closest('.detail')) return;
-  const r = e.target.closest('.prow'); if (r && !e.target.closest('a')) toggle(r);
-});
-chart.addEventListener('keydown', e => { const r = e.target.closest('.prow'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r); } });
+chart.addEventListener('click', e => { const r = e.target.closest('.prow'); if (r) openSheet(r.dataset.id); });
+chart.addEventListener('keydown', e => { const r = e.target.closest('.prow'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(r.dataset.id); } });
 document.getElementById('agg').addEventListener('click', e => {
   const a = e.target.closest('a.agdot'); if (!a) return;
   e.preventDefault();
-  VIEW = 'people'; FOCUS = a.dataset.person; OPEN.add(FOCUS);
-  render(); document.getElementById(FOCUS)?.scrollIntoView({ block: 'center' });
+  openSheet(a.dataset.person);
 });
 const tip = document.getElementById('tip');
 function showTip(e) {
   const t = e.target.closest('[data-tip]');
-  if (!t || t.closest('.detail')) { tip.style.display = 'none'; return; }
+  if (!t || matchMedia('(hover: none)').matches) { tip.style.display = 'none'; return; }
   tip.textContent = t.dataset.tip; tip.style.display = 'block';
   const pw = tip.offsetWidth, ph = tip.offsetHeight;
   let lx = e.clientX + 14, ly = e.clientY + 14;
@@ -435,8 +466,10 @@ fetch('data.json').then(r => r.json()).then(d => {
     <p>Some limits. People forecast different milestones, from automating AI research to household robots. Their medians aren’t directly comparable. A statement using none of the timing words could have been missed. Rows marked second-hand are someone else’s account of a view. Two second-hand estimates are left out because they can’t be traced to a named person: an unnamed frontier-lab researcher and a group of “AI skeptics”.</p>
     <p>To link to one person’s estimate, add <code>?person=</code> and their name, such as <a href="?person=andrej-karpathy">?person=andrej-karpathy</a>. <code>?view=cdf</code> and <code>?view=pdf</code> open the aggregate views. <code>?sort=median</code> sorts by median.</p>`;
   readUrl();
+  if (matchMedia('(min-width: 761px)').matches) document.getElementById('legendWrap').open = true;
   render();
-  if (FOCUS) document.getElementById(FOCUS)?.scrollIntoView({ block: 'center' });
+  if (FOCUS) { history.replaceState({ sheet: FOCUS }, '', location.href); openSheet(FOCUS, false); }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (VIEW !== 'people') renderAgg(); }, 150); });
 }).catch(err => {
   console.error(err);
   document.getElementById('chart').innerHTML = '<p style="padding:16px">Could not load the data.</p>';
@@ -462,6 +495,87 @@ fetch('data.json').then(r => r.json()).then(d => {
   .mk.lbl2 { font-size: 11px; color: #6B6B6B; transform: translate(-50%, -175%); white-space: nowrap; }
   .mk.nod { transform: translate(0, -50%); font-size: 12px; color: #6B6B6B; font-style: italic; }
   .mk.said, .mk.rng, .mk.bnd, .mk.pt, .mk.med50, .mk.dia { cursor: help; }
+
+  /* ---------- labels that change length with screen size ---------- */
+  .sm-t { display: none; }
+
+  /* ---------- legend as a collapsible ---------- */
+  .legend-wrap { margin: 2px 0 12px; }
+  .legend-wrap > summary { cursor: pointer; font-size: 13px; color: var(--teal-text); list-style: none; padding: 4px 0; }
+  .legend-wrap > summary::-webkit-details-marker { display: none; }
+  .legend-wrap > summary::before { content: '＋ '; }
+  .legend-wrap[open] > summary::before { content: '－ '; }
+  .legend-wrap .legend { margin: 6px 0 0; }
+
+  /* ---------- the sheet ---------- */
+  dialog#sheet { padding: 0; border: 0; border-radius: 14px; width: min(760px, calc(100vw - 48px)); max-height: calc(100vh - 64px);
+                 background: var(--white); color: var(--text); box-shadow: 0 24px 60px rgba(26,26,26,.25); }
+  dialog#sheet::backdrop { background: rgba(26,26,26,.45); }
+  .sheet-body { padding: 0 24px 24px; overflow-y: auto; max-height: calc(100vh - 64px); overscroll-behavior: contain; }
+  .sh-head { position: sticky; top: 0; z-index: 1; background: var(--white); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 0 10px; border-bottom: 1px solid var(--line); }
+  .sh-id { display: flex; gap: 12px; align-items: center; }
+  .sh-id img.lg { width: 28px; height: 28px; border-radius: 6px; }
+  .sh-id .lgb { font-size: 11px; padding: 3px 5px; }
+  .sh-head h2 { font-size: 22px; margin: 0; line-height: 1.2; }
+  .sh-org { font-size: 14px; color: var(--muted); }
+  .sh-close { font: inherit; font-size: 26px; line-height: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F1F1EC; color: var(--text); cursor: pointer; flex-shrink: 0; }
+  .sh-close:focus-visible, button.copy:focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 2px; }
+  .sh-bio { color: var(--muted); font-size: 15px; margin: 14px 0 6px; }
+  .sh-sum { font-size: 18px; line-height: 1.4; margin: 6px 0 16px; }
+  .nums { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 14px; }
+  .nums .nc { padding: 10px 4px; text-align: center; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .nums .nc:first-child { border-left: 0; }
+  .nums .nc.mid { background: var(--tint); }
+  .nums .nc span { font-size: 12px; color: var(--muted); }
+  .nums .nc b { font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .nums .nc b.converted { font-style: italic; font-weight: 600; }
+  .nums .nc b.none { color: #C8C8C2; font-weight: 400; }
+  .nums .nc small { font-size: 11px; color: var(--muted); }
+  .sh-plot { margin: 0 0 16px; }
+  .sh-plot .plotcell { height: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kv { font-size: 15px; margin: 10px 0; }
+  .kv .k { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .sh-q { font-size: 16px; margin: 20px 0 8px; }
+  .sh-link { margin: 18px 0 0; }
+  .sh-link button.copy { font-size: 14px; padding: 10px 14px; margin: 0; width: 100%; border-radius: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog#sheet[open] { animation: sheet-in .18s ease-out; }
+    @keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 760px) {
+    main { padding: 20px 14px 56px; }
+    h1 { font-size: 26px; margin: 8px 0 14px; }
+    .lg-t { display: none; } .sm-t { display: inline; }
+    .controls { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: center; }
+    .controls .seg { display: flex; }
+    .controls .seg button { flex: 1; padding: 9px 6px; }
+    #sortLab { margin-left: 0 !important; }
+    .legend { gap: 8px 14px; }
+
+    .chart { border-radius: 10px; }
+    .axis-row { grid-template-columns: 1fr; padding: 0 14px; border-radius: 10px 10px 0 0; }
+    .axis-row .h { display: none; }
+    .prow { grid-template-columns: 1fr auto; grid-template-areas: "who med" "plot plot"; height: auto; min-height: 116px; padding: 12px 14px 8px; align-items: start; -webkit-tap-highlight-color: transparent; }
+    .prow .who { grid-area: who; padding: 0; }
+    .prow .med { grid-area: med; padding: 0 0 0 10px; font-size: 20px; line-height: 1.1; }
+    .prow .plotcell { grid-area: plot; height: 40px; margin-top: 6px; }
+    .who .n { font-size: 16px; }
+    .who .m { -webkit-line-clamp: 2; font-size: 13px; }
+    .prow:active { background: var(--tint); }
+    .mk.lbl2 { font-size: 10px; }
+    .tablesec { display: none; }
+
+    dialog#sheet { width: 100vw; max-width: 100vw; max-height: 90vh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+    .sheet-body { max-height: 90vh; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); }
+    .sh-head { padding-top: 22px; }
+    .sh-head::before { content: ''; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #D6D6D0; }
+    .sh-sum { font-size: 17px; }
+    .nums .nc b { font-size: 19px; }
+    .nums .nc small { display: none; }
+    .agg { padding: 14px 10px 6px; }
+  }
 </style>
 </body>
 </html>
