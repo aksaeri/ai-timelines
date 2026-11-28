@@ -1,5 +1,5 @@
 // Copy to config.js and fill in your own Form + Sheet. config.js is gitignored.
-// The screen page loads this as ../config.js.
+// The form and screen pages load this as ../config.js (site/form/, site/screen/).
 window.TEDAI_CONFIG = {
   // Google Form "formResponse" endpoint. Get it from the live Form URL by
   // replacing /viewform with /formResponse.
@@ -26,7 +26,7 @@ window.TEDAI_CONFIG = {
   // Public URL of the phone page. Shown under the QR code on the projector.
   // The QR image itself is site/qr.svg: regenerate it when this changes, e.g.
   //   uv run --with segno python -c "import segno; segno.make('URL').save('site/qr.svg', scale=10, border=2)"
-  PUBLIC_URL: "https://example.com/tedai-elicit/",
+  PUBLIC_URL: "https://example.com/ai/timelines/form/",
 
   // Session cutoff. The projector shows only responses at or after this time
   // (Sheet-local, "YYYY-MM-DD HH:MM:SS"). Older rows stay in the Sheet untouched.

@@ -22,9 +22,11 @@ You need a Google account and ~5 minutes. The phone page POSTs invisibly to a Go
 
 ```
 .
-├── site/                        # Static web app (phone + projector)
-│   ├── index.html               # Phone elicitation page (5 sliders + shape questions)
+├── site/                        # Static web app, served at /ai/timelines/
+│   ├── index.html               # Landing page
+│   ├── form/index.html          # Phone elicitation page (5 sliders + shape questions)
 │   ├── screen/index.html        # Shared-screen group visualisation
+│   ├── experts/                 # Expert timelines from the Dwarkesh Podcast
 │   └── config.example.js        # Form + Sheet IDs template — copy to config.js
 ├── docs/
 │   ├── setup-form.gs            # Apps Script that creates the Form + Sheet
@@ -37,7 +39,7 @@ You need a Google account and ~5 minutes. The phone page POSTs invisibly to a Go
 
 ## Key features
 
-**Phone page (`site/index.html`)** — Four steps: set median → shape questions (width + tails) → fine-tune five quantile sliders → gut P(by 2030). Big tappable sliders, sans-serif. Direct submit to the Google Form via `fetch` (no manual copy). Median slider is unanchored until first touched.
+**Phone page (`site/form/index.html`)** — Four steps: set median → shape questions (width + tails) → fine-tune five quantile sliders → gut P(by 2030). Big tappable sliders, sans-serif. Direct submit to the Google Form via `fetch` (no manual copy). Median slider is unanchored until first touched.
 
 **Shared screen (`site/screen/index.html`)** — Polls the Sheet every 5s. Renders each person's CDF (or PDF) overlaid, with a thick group-average line on top. Per-person hover tooltip showing name + quantile values. Reference forecasters (Kokotajlo, Metaculus, Ord, Grace, Cotra) as toggleable dashed curves. Per-submission legend toggles (persisted in `localStorage`). Sheet-level `hide` flag in column I excludes responses without deleting them. CSV + PNG export.
 

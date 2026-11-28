@@ -11,8 +11,14 @@
 - Deployed via labs.aksaeri.com symlink (see `/labs-publish` skill)
 
 ## Structure
-- `site/index.html` — phone elicitation page
-- `site/screen/index.html` — shared-screen projector view
+Everything public lives under `site/`, served at https://labs.aksaeri.com/ai/timelines/
+- `site/index.html` — landing page linking the three parts
+- `site/form/index.html` — phone elicitation page (`/ai/timelines/form/`)
+- `site/screen/index.html` — shared-screen projector view (`/ai/timelines/screen/`)
+- `site/experts/` — Dwarkesh Podcast expert timelines (`/ai/timelines/experts/`); `data.json` is generated, see Commands
+- `site/config.js` + `site/qr.svg` — shared by form and screen (both load `../config.js`); gitignored
+- `redirects/` — stubs that send the old `other/tedai-elicit` and `other/dwarkesh-timelines` URLs to the new ones
+- `exports/` (gitignored) — private working data: the Dwarkesh SQLite DB, transcripts-derived claims, private tailnet page
 - `docs/facilitation-script.md` — 15-minute run sheet
 - `docs/slide-deck-briefing.md` — briefing used by a separate Claude to build the deck
 - `docs/form-descriptions.md` — Google Form field text
@@ -24,19 +30,23 @@
 # Preview locally
 cd site && python3 -m http.server 8000
 
-# Publish to labs.aksaeri.com (already symlinked)
-# site/ → ~/projects-server/labs/projects/other/tedai-elicit
+# Publish to labs.aksaeri.com (already symlinked, edits are live immediately)
+# site/ → ~/projects-server/labs/projects/ai/timelines
+# redirects/tedai-elicit, redirects/dwarkesh-timelines → .../labs/projects/other/*
+
+# Regenerate the experts page data after changing the DB
+python3 -I exports/dwarkesh-timelines/export_public.py exports/dwarkesh-timelines/dwarkesh-timelines.db site/experts
 ```
 
 ## Config
 Form + Sheet IDs are hard-coded in the HTML:
-- `site/index.html` → `FORM_URL`, `FORM_ENTRIES` (entry IDs extracted from the Form's prefilled-link JSON)
-- `site/screen/index.html` → `SHEET_ID`, `GID`
+- `site/config.js` → `FORM_URL`, `FORM_ENTRIES` (entry IDs extracted from the Form's prefilled-link JSON)
+- `site/config.js` → `SHEET_ID`, `GID`, `PUBLIC_URL` (regenerate `site/qr.svg` when it changes)
 
 The Google Sheet must be shared "Anyone with link → Viewer" for the screen page to fetch CSV.
 
 ## Key Files
-- `site/index.html` — phone elicitation; sans-serif, palette matching the screen page, direct form submit
+- `site/form/index.html` — phone elicitation; sans-serif, palette matching the screen page, direct form submit
 - `site/screen/index.html` — full-viewport 16:9 projector view; CDF/PDF tabs, hover tooltips, reference forecasters, CSV/PNG export
 
 ## Architecture notes

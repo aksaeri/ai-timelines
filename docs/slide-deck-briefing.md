@@ -49,7 +49,7 @@ This is a practical navigation slide. Participants need to scan both.
 
 - Two QR codes side by side, each with a short caption underneath:
   1. **Left QR — "Step 1: Build your distribution"**
-     URL: `https://labs.aksaeri.com/other/tedai-elicit/`
+     URL: `https://labs.aksaeri.com/ai/timelines/form/`
   2. **Right QR — "Step 2: Submit your 5 numbers"**
      URL: `https://docs.google.com/forms/d/e/1FAIpQLSeLTpSZYCfxL8xsGKYXEwtUwUopgCv-JVB29VLGApjU96eDbQ/viewform`
 - QR codes should be large — at least 400x400 px in the slide — so they can be scanned from 5 m away.

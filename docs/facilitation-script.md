@@ -21,9 +21,9 @@ If one person leaves with a clearer picture of where their own uncertainty is wi
 
 ## Setup checklist (before the session)
 
-- [ ] Phone elicitation page loads: https://labs.aksaeri.com/other/tedai-elicit/
+- [ ] Phone elicitation page loads: https://labs.aksaeri.com/ai/timelines/form/
 - [ ] Google Form URL in hand (separate from edit URL)
-- [ ] Shared screen page loads: https://labs.aksaeri.com/other/tedai-elicit/screen/
+- [ ] Shared screen page loads: https://labs.aksaeri.com/ai/timelines/screen/
 - [ ] Sheet is "Anyone with link → Viewer" (already verified)
 - [ ] Projector/shared screen connected and showing the screen page
 - [ ] QR codes ready for both URLs (slide deck handles this)
