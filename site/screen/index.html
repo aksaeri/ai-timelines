@@ -808,8 +808,9 @@ function render(allSubs) {
   }
 
   // ===== Table =====
-  // Same lines as the charts, as numbers: group average, then references, then the
-  // participant curves currently drawn (so it follows Hide all and the legend boxes).
+  // Group average and references always form the top block (references regardless of
+  // the References box), then the participant curves currently drawn, so the rest
+  // follows Hide all and the legend boxes.
   {
     const QS = [0.10, 0.25, 0.50, 0.75, 0.90];
     const yr = v => String(Math.round(v));
@@ -822,12 +823,10 @@ function render(allSubs) {
       const vals = QS.map(q => avgCurve[avgCurve.length-1].cdf < q ? `${YEAR_MAX}+` : yr(quantileYearFromCdf(avgCurve, q)));
       rows += `<tr class="avg">${nameCell('Group average')}${cells(vals)}</tr>`;
     }
-    if (showRefs) {
-      REFS.forEach((r, i) => {
-        const cls = 'ref' + (i === REFS.length-1 ? ' ref-last' : '');
-        rows += `<tr class="${cls}">${nameCell(r.name)}${cells([r.p10, r.p25, r.p50, r.p75, r.p90].map(yr))}</tr>`;
-      });
-    }
+    REFS.forEach((r, i) => {
+      const cls = 'ref' + (i === REFS.length-1 ? ' ref-last' : '');
+      rows += `<tr class="${cls}">${nameCell(r.name)}${cells([r.p10, r.p25, r.p50, r.p75, r.p90].map(yr))}</tr>`;
+    });
     for (const sc of subCurves) {
       const s = sc.data;
       rows += `<tr>${nameCell(s.name, sc.color)}${cells([s.p10, s.p25, s.p50, s.p75, s.p90].map(yr))}</tr>`;
