@@ -11,8 +11,8 @@
    "name": "Dwarkesh Patel",
    "milestone": "Fully automating the best AI researchers",
    "as_of": "2026-11-24",
-   "summary": "Says his median year for fully automating the best AI researchers is 2028, with superintelligence about a year later, though he allows it could slip into the 2030s.",
-   "note": "He states a median of 2028 for automating the best AI researchers. His 25% chance of superintelligence by 2027 is for a later milestone, so it is not used here.",
+   "summary": "Puts his median for fully automating the best AI researchers at 2028, with superintelligence a year later, though it could slip into the 2030s.",
+   "note": "He states the 2028 median himself. His 25% chance of superintelligence in 2027 is about a later milestone and isn’t plotted.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -91,8 +91,8 @@
    "name": "Ege Erdil",
    "milestone": "Full automation of everything (if no recursive self-improvement)",
    "as_of": "2026-11-27",
-   "summary": "Without an intelligence explosion, puts his median for everything being automated at 15–20 years out (about 2044), and gives only 10–20% to a fast software-only takeoff in the next three years.",
-   "note": "In his own words his median is 'something like 15-20 years from now' (Nov 2026), so about 2042–2047; 2044 is the midpoint. It assumes no recursive self-improvement. Dwarkesh's episode summary says 2040. His 'about 20% in the next five years' sits between p10 and p25, so it is not mapped.",
+   "summary": "Without an intelligence explosion, expects everything to be automated in about 15–20 years (around 2044). He gives a fast takeoff in the next three years only 10–20%.",
+   "note": "He said “something like 15-20 years from now” in Nov 2026, which is about 2042–2047; the chart uses the midpoint, 2044. It assumes no intelligence explosion. Dwarkesh’s episode summary gives 2040. The diamond is his “20% or something” within five years.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -166,8 +166,8 @@
    "name": "Daniel Kokotajlo",
    "milestone": "Fully automated AI research",
    "as_of": "2026-11-27",
-   "summary": "Thinks full automation of AI research is slightly more likely than not in 2027, with 2028 or 2029 as the alternatives.",
-   "note": "'Slightly more likely than not in 2027' is read as a median of 2027. 'Maybe 2028, maybe 2029' has no probabilities, so the upper percentiles are left empty.",
+   "summary": "Thinks full automation of AI research is slightly more likely than not to happen in 2027, with 2028 or 2029 as the alternatives.",
+   "note": "“Slightly more likely than not in 2027” is read as a median of 2027. He named 2028 and 2029 as alternatives without odds. The chart shows no spread.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -235,8 +235,8 @@
    "name": "Dario Amodei",
    "milestone": "Country of geniuses in a data center",
    "as_of": "2026-02-13",
-   "summary": "Gives 90% to a 'country of geniuses in a data center' within ten years, with a roughly even-odds hunch that it arrives in one to three years.",
-   "note": "90% within ten years of Feb 2026 gives p90 about 2036 (he also says 95–99%). His roughly 50/50 hunch of 'one to two, maybe one to three' years gives a median near 2028, approximate.",
+   "summary": "Gives 90% to a “country of geniuses in a data center” within ten years, with an even-odds hunch that it comes within one to three.",
+   "note": "His 90% within ten years, said in Feb 2026, puts the 90% mark at about 2036; he also says 95–99%. The median of about 2028 comes from his roughly 50/50 hunch of “one to two, maybe one to three” years and is approximate.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -319,8 +319,8 @@
    "name": "Ryan Greenblatt",
    "milestone": "Full automation of AI R&D",
    "as_of": "2026-08-11",
-   "summary": "Puts his median for full automation of AI R&D at 2031, and for AIs beating all humans at jobs at about 2033.",
-   "note": "He states a median of about 2031 for AI R&D automation (2030-2031 range). No other percentiles for this milestone were given.",
+   "summary": "Puts his median for full automation of AI R&D at 2031, and for AIs beating all humans at their jobs at about 2033.",
+   "note": "He gives the 2031 median himself, as “somewhere around 2031, 2030”. He gave no other figures for this milestone.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -403,15 +403,15 @@
    "logo": "redwood.png",
    "badge": null,
    "who_src": "episode",
-   "bio": "Chief scientist at Redwood Research, working on technical AI safety and security.",
+   "bio": "Chief scientist at Redwood Research, where he works on technical AI safety and security.",
    "definition": "AIs fully automating AI R&D"
   },
   {
    "name": "Andrej Karpathy",
    "milestone": "Working AI agents that act like employees or interns",
    "as_of": "2025-10-17",
-   "summary": "Says it will take about a decade to fix the gaps in current agents, stated as an averaged gut feeling.",
-   "note": "'About a decade' said in Oct 2025 is taken as a median of about 2035. He gave no spread.",
+   "summary": "Says it will take about a decade to fix what today’s AI agents lack, which he calls an averaged gut feeling.",
+   "note": "“About a decade”, said in Oct 2025, is plotted as a median of about 2035. He gave no spread.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -472,15 +472,15 @@
    "logo": null,
    "badge": "Eureka",
    "who_src": "episode",
-   "bio": "AI researcher who was part of early OpenAI and led Tesla’s self-driving work from 2017 to 2022, and now works on AI education at Eureka Labs.",
+   "bio": "AI researcher who was part of early OpenAI and led Tesla’s self-driving work from 2017 to 2022. He now works on AI education at Eureka Labs.",
    "definition": ""
   },
   {
    "name": "Beren Millidge",
    "milestone": "AI dominating human experts at all computer-based cognitive work",
    "as_of": "2026-09-11",
-   "summary": "Expects AI that dominates human experts at computer-based work in about five years, with a long tail taking longer, and a remote-worker AI in about three.",
-   "note": "He agreed with about five years from Sep 2026, so p50 is about 2031. He says a long tail will take longer but gives no figures.",
+   "summary": "Expects AI that beats human experts at computer-based work in about five years and a drop-in remote worker in about three, with a long tail of harder work after that.",
+   "note": "He agreed with “about five years” in Sep 2026, plotted as a median of about 2031. He gave no figures for the long tail.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -537,8 +537,8 @@
    "name": "John Schulman",
    "milestone": "10x uplift of AI researchers",
    "as_of": "2026-09-11",
-   "summary": "Expects a 10x uplift of AI researchers within about two years and an AI that dominates experts in all computer work in three to four years.",
-   "note": "'I would say two years' from Sep 2026 is taken as a central estimate of about 2028. His 3-4 year range for all computer-based work is a range without probabilities, so it is not mapped.",
+   "summary": "Expects AI to make AI researchers ten times as productive within about two years, and an AI that beats experts at all computer work in three to four.",
+   "note": "“I would say two years”, said in Sep 2026, is plotted as a median of about 2028. His three to four years for all computer work came without odds and isn’t plotted.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -595,8 +595,8 @@
    "name": "Charlie O'Neill",
    "milestone": "AI dominating human experts at all computer-based cognitive work",
    "as_of": "2026-09-11",
-   "summary": "Says AI that dominates human experts at all computer-based work is about 5 to 10 years away, and a drop-in remote worker about one to two years.",
-   "note": "He gave a 5 to 10 year range (about 2031-2036) with no probabilities, so no percentile is supported.",
+   "summary": "Says AI that beats human experts at all computer-based work is about 5 to 10 years away, and a drop-in remote worker one to two years away.",
+   "note": "He gave 5 to 10 years (about 2031–2036) without odds, shown as a hatched range.",
    "secondhand": false,
    "pct": {},
    "range": {
@@ -641,8 +641,8 @@
    "name": "Paul Christiano",
    "milestone": "Superintelligence",
    "as_of": "2026-11-16",
-   "summary": "Warns of roughly a one-in-three chance of superintelligence within a year if developers do not slow down, and about four years on plain trend extrapolation.",
-   "note": "His 1/3 by one year is conditional on no slowdown and sits between p25 and p50, so it is not mapped. His 'four years, more confident within eight' is for a different baseline milestone.",
+   "summary": "Sees roughly a one-in-three chance of superintelligence within a year if no one slows down, and about four years if current trends simply continue.",
+   "note": "The diamond is his one-in-three chance within a year, which assumes no slowdown. His “four years, more confident within eight” is about a different milestone and isn’t plotted.",
    "secondhand": false,
    "pct": {},
    "range": null,
@@ -733,8 +733,8 @@
    "name": "Ilya Sutskever",
    "milestone": "Human-like continual learner that becomes superhuman",
    "as_of": "2025-11-25",
-   "summary": "Says a system that learns like a human and then becomes superhuman is 5 to 20 years away, a wide and hedged range.",
-   "note": "He gave a 5 to 20 year range (about 2030-2045) with no probabilities, so no percentile is supported.",
+   "summary": "Says a system that learns like a human and then becomes superhuman is 5 to 20 years away.",
+   "note": "He gave 5 to 20 years (about 2030–2045) without odds, shown as a hatched range.",
    "secondhand": false,
    "pct": {},
    "range": {
@@ -790,8 +790,8 @@
    "name": "Adam Marblestone",
    "milestone": "AGI / transformative AI event",
    "as_of": "2025-12-30",
-   "summary": "Puts his own AI timelines at roughly ten years, and says the truly transformative event is more than five years away, with hedging.",
-   "note": "'More in the 10-year-ish range' from Dec 2025 is taken as a median of about 2035. He also says more than five years away, which is a lower bound only.",
+   "summary": "Puts his own timeline at roughly ten years, and the big transformative change more than five years away, with caveats.",
+   "note": "“More in the 10-year-ish range”, said in Dec 2025, is plotted as a median of about 2035. “More than five years away” sets a lower limit only.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -837,8 +837,8 @@
    "name": "Sam Altman",
    "milestone": "AGI/ASI-level capabilities",
    "as_of": "2025-11-12",
-   "summary": "Reported secondhand (by Dwarkesh) as anticipating AGI/ASI-level capabilities in about three years; this is not his own words.",
-   "note": "'Three years' from Nov 2025 is taken as about 2028, from Dwarkesh's paraphrase, so it is weak evidence.",
+   "summary": "Dwarkesh describes him as expecting AGI-level capability in about three years. These aren’t Altman’s own words.",
+   "note": "“Three years” from Nov 2025 is plotted as about 2028. It comes from Dwarkesh’s paraphrase, which makes it weak evidence.",
    "secondhand": true,
    "pct": {
     "p50": {
@@ -873,8 +873,8 @@
    "name": "Sergey Levine",
    "milestone": "Robots running households autonomously",
    "as_of": "2025-09-12",
-   "summary": "Gives five years from Sep 2025 (about 2030) as his median for robots that can run a household fully autonomously; one number, no spread.",
-   "note": "He gives a median of five years, said in Sep 2025, so about 2030. No spread given.",
+   "summary": "Gives five years from Sep 2025 (about 2030) as his median for robots that can run a household on their own.",
+   "note": "He gave a median of five years in Sep 2025, plotted as 2030, with no spread.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -909,8 +909,8 @@
    "name": "Noam Brown",
    "milestone": "AI solving a Millennium Prize Problem",
    "as_of": "2026-09-17",
-   "summary": "Earlier expected a Millennium Prize result around 2028 (not 2026, probably not 2027), but it happened sooner, and he now says he cannot see what 2030 looks like.",
-   "note": "His 2026/2027/2028 remarks are a superseded, probability-free expectation for an event that has since occurred. He declines to forecast 2030.",
+   "summary": "Once expected AI to solve a Millennium Prize problem around 2028. It happened sooner, and he now says he can’t picture what 2030 looks like.",
+   "note": "His 2026–2028 remarks were an earlier expectation, without odds, for something that has already happened. He declines to forecast 2030.",
    "secondhand": false,
    "pct": {},
    "range": null,
@@ -955,15 +955,15 @@
    "logo": "openai.png",
    "badge": null,
    "who_src": "episode",
-   "bio": "Researcher at OpenAI and one of the foundational contributors to its o1 reasoning models.",
+   "bio": "Researcher at OpenAI who helped create its o1 reasoning models.",
    "definition": "AI solves a Millennium Prize Problem (Navier-Stokes), his earlier expectation before it happened"
   },
   {
    "name": "Elon Musk",
    "milestone": "AI exceeds the sum of all human intelligence",
    "as_of": "2026-02-05",
-   "summary": "Hedged: says AI may exceed the sum of all human intelligence in five or six years, and would be surprised if human-level computer use is not solved by end of 2026.",
-   "note": "'Maybe in five or six years', said in Feb 2026, is read as a central guess of about 2031, the same way other 'about N years' statements are treated here. No spread given.",
+   "summary": "Says AI may exceed the sum of all human intelligence in five or six years. He would be surprised if AI couldn’t do everything a person at a computer can by the end of 2026.",
+   "note": "“Maybe in five or six years”, said in Feb 2026, is plotted as about 2031, the same way as other “about N years” answers. He gave no spread.",
    "secondhand": false,
    "pct": {
     "p50": {
@@ -1009,8 +1009,8 @@
    "name": "Satya Nadella",
    "milestone": "AI-driven economic transformation",
    "as_of": "2025-11-12",
-   "summary": "Hopes AI could compress Industrial Revolution-scale growth into 20 to 25 years, framed as aspiration rather than forecast.",
-   "note": "He gave a hedged 20-25 year range with no probabilities, so no percentile is supported.",
+   "summary": "Suggests AI could bring growth on the scale of the Industrial Revolution within 20 to 25 years, offered as a hope.",
+   "note": "He gave 20 to 25 years without odds, shown as a hatched range.",
    "secondhand": false,
    "pct": {},
    "range": {
@@ -1044,8 +1044,8 @@
    "name": "Terence Tao",
    "milestone": "AI doing much of routine mathematical work",
    "as_of": "2026-03-20",
-   "summary": "Expects AI to handle much routine math work within a decade, but declines to date autonomous AI-driven mathematics.",
-   "note": "'Within a decade' is an upper-bound phrase, not a median, so no percentile is supported.",
+   "summary": "Expects AI to handle much routine maths work within a decade. He won’t put a date on AI doing mathematics on its own.",
+   "note": "“Within a decade” is an upper limit, shown as an arrow, not a median.",
    "secondhand": false,
    "pct": {},
    "range": null,
@@ -1089,8 +1089,8 @@
    "name": "Richard Sutton",
    "milestone": "Superintelligence and succession to AI",
    "as_of": "2025-09-26",
-   "summary": "Calls succession to digital intelligence inevitable but gives no date.",
-   "note": "He says only that researchers will 'eventually' figure out intelligence, so nothing supports a year.",
+   "summary": "Calls the handover to digital intelligence inevitable but gives no date.",
+   "note": "He says only that researchers will “eventually” work out intelligence. Nothing he said supports a year.",
    "secondhand": false,
    "pct": {},
    "range": null,
@@ -1120,8 +1120,8 @@
    "name": "Ajeya Cotra",
    "milestone": "Intelligence explosion",
    "as_of": "2026-09-01",
-   "summary": "Says an intelligence explosion could already be ramping up or start very soon, with no numbers.",
-   "note": "Her statement is qualitative with no dates or probabilities.",
+   "summary": "Says an intelligence explosion could already be starting, or start very soon. She gives no numbers.",
+   "note": "She gave no dates or odds.",
    "secondhand": false,
    "pct": {},
    "range": null,
@@ -1151,8 +1151,8 @@
    "name": "Dylan Patel",
    "milestone": "RSI regime / 10% world economic growth",
    "as_of": "2026-08-25",
-   "summary": "Declines to predict more than about four years out, including whether recursive self-improvement or 10% world growth arrives.",
-   "note": "He explicitly declines to forecast, so nothing is supported.",
+   "summary": "Won’t predict more than about four years out, including whether self-improving AI or 10% world growth arrives.",
+   "note": "He declines to forecast.",
    "secondhand": false,
    "pct": {},
    "range": null,
@@ -1182,8 +1182,8 @@
    "name": "Grant Sanderson",
    "milestone": "Economically valuable improvements from AI progress in math",
    "as_of": "2026-06-30",
-   "summary": "Would be surprised and a little disappointed if AI math progress produced no economically valuable results within five years, but refuses to make a firm prediction.",
-   "note": "He explicitly declines to plant a flag, and the milestone is not a general AI capability, so no percentile is supported.",
+   "summary": "Would be surprised, and a little disappointed, if AI’s progress in maths produced nothing economically valuable within five years. He won’t make a firm prediction.",
+   "note": "He declines to commit to a date. His milestone is also narrower than general AI.",
    "secondhand": false,
    "pct": {},
    "range": null,

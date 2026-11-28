@@ -20,7 +20,7 @@
   h1 { font-size: 34px; line-height: 1.15; margin: 10px 0 8px; letter-spacing: -0.01em; }
 
   .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .controls .lab { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+  .controls .lab { font-size: 13px; color: var(--muted); font-weight: 600; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--white); }
   .seg button { font: inherit; font-size: 14px; border: 0; background: none; padding: 7px 14px; cursor: pointer; color: var(--muted); }
   .seg button[aria-pressed="true"] { background: var(--teal-text); color: var(--white); font-weight: 600; }
@@ -32,7 +32,7 @@
   .chart { background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
   .axis-row, .prow { display: grid; grid-template-columns: 270px 1fr 76px; align-items: center; }
   .axis-row { position: sticky; top: 0; background: var(--white); z-index: 2; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
-  .axis-row .h { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 0 14px; }
+  .axis-row .h { font-size: 12px; color: var(--muted); font-weight: 600; padding: 0 14px; }
   .axis-row .h.r { text-align: right; }
   .prow { border-bottom: 1px solid var(--line); cursor: pointer; }
   .prow:last-of-type { border-bottom: 0; }
@@ -48,7 +48,7 @@
   .detail .bio { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin-top: 4px; }
   .detail .bio img.lg { width: 20px; height: 20px; margin-top: 1px; }
   .detail .def { font-size: 14px; }
-  .detail .def .k { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .detail .def .k { font-size: 11px; color: var(--muted); font-weight: 600; margin-right: 6px; }
   .detail .link { font-size: 13px; }
   button.copy { font: inherit; font-size: 12px; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); cursor: pointer; color: var(--teal-text); }
   .nmw { display: inline-flex; gap: 6px; align-items: center; }
@@ -77,7 +77,7 @@
 
   h2 { font-size: 22px; margin: 44px 0 10px; }
   table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); }
-  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px; border-bottom: 2px solid var(--line); }
+  th { text-align: left; font-size: 12px; color: var(--muted); padding: 10px; border-bottom: 2px solid var(--line); }
   th.q, td.q { text-align: center; width: 54px; font-variant-numeric: tabular-nums; }
   td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
   td.nm { font-weight: 600; width: 150px; }
@@ -108,8 +108,8 @@
     <span class="lab">View</span>
     <div class="seg" id="viewSeg" role="group" aria-label="Choose view">
       <button type="button" data-view="people" aria-pressed="true">Each person</button>
-      <button type="button" data-view="cdf" aria-pressed="false">All medians: CDF</button>
-      <button type="button" data-view="pdf" aria-pressed="false">All medians: PDF</button>
+      <button type="button" data-view="cdf" aria-pressed="false">Medians: cumulative (CDF)</button>
+      <button type="button" data-view="pdf" aria-pressed="false">Medians: density (PDF)</button>
     </div>
     <span class="lab" id="sortLab" style="margin-left:12px">Sort by</span>
     <div class="seg" id="sortSeg" role="group" aria-label="Sort rows">
@@ -118,12 +118,12 @@
     </div>
   </div>
   <div class="legend" aria-hidden="true">
-    <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#17879B"/></svg>median, said outright</span>
-    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#17879B" stroke-width="2.5"/></svg>median, converted from “in N years”</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#17879B"/></svg>Median (the 50/50 year), said outright</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#17879B" stroke-width="2.5"/></svg>Median, converted from “in N years”</span>
     <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke="#5FAFBE" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="5" r="3" fill="#5FAFBE"/><circle cx="32" cy="5" r="3" fill="#5FAFBE"/></svg>10%–90%</span>
-    <span><svg width="34" height="12"><defs><pattern id="lh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5FAFBE" stroke-width="2"/></pattern></defs><rect x="1" y="1" width="32" height="10" rx="3" fill="url(#lh)" stroke="#5FAFBE"/></svg>range given without odds</span>
-    <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#0F5C6B"/></svg>chance by a date</span>
-    <span><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#6B6B6B" stroke-width="2"/></svg>when they said it</span>
+    <span><svg width="34" height="12"><defs><pattern id="lh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5FAFBE" stroke-width="2"/></pattern></defs><rect x="1" y="1" width="32" height="10" rx="3" fill="url(#lh)" stroke="#5FAFBE"/></svg>Range given without odds</span>
+    <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#0F5C6B"/></svg>Chance by a date</span>
+    <span><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#6B6B6B" stroke-width="2"/></svg>When they said it</span>
   </div>
 
   <div class="chart" id="chart"></div>
@@ -132,7 +132,7 @@
 
   <h2>All the numbers, with the quotes</h2>
   <table id="tbl">
-    <thead><tr><th>Person</th><th>Milestone</th><th class="q">10%</th><th class="q">25%</th><th class="q">Median</th><th class="q">75%</th><th class="q">90%</th><th>Their view in one line</th></tr></thead>
+    <thead><tr><th>Person</th><th>Milestone</th><th class="q" title="Year by which they give a 10% chance">10%</th><th class="q" title="Year by which they give a 25% chance">25%</th><th class="q" title="The year they think it is as likely as not to have happened by">Median</th><th class="q" title="Year by which they give a 75% chance">75%</th><th class="q" title="Year by which they give a 90% chance">90%</th><th>Their view in one line</th></tr></thead>
     <tbody></tbody>
   </table>
 
@@ -140,7 +140,7 @@
   <div class="method" id="method"></div>
 
   <footer>
-    <span>Transcripts: <a href="https://www.dwarkesh.com/" target="_blank" rel="noopener">Dwarkesh Podcast</a>. Quotes are short excerpts for commentary; follow the links for the full conversations.</span>
+    <span>Quotes are short excerpts from the <a href="https://www.dwarkesh.com/" target="_blank" rel="noopener">Dwarkesh Podcast</a>’s transcripts. Follow the links for the full conversations.</span>
     <a class="wm" href="https://labs.aksaeri.com/">Alexander K Saeri</a>
   </footer>
 </main>
@@ -256,7 +256,7 @@ function excerptsHtml(p) {
 function detailHtml(p) {
   const s = slug(p.name);
   const def = p.definition && p.definition.toLowerCase() !== p.milestone.toLowerCase()
-    ? `<p class="def"><span class="k">As defined in the conversation</span> ${esc(p.definition)}</p>` : '';
+    ? `<p class="def"><span class="k">Their definition</span> ${esc(p.definition)}</p>` : '';
   return `<div class="detail" id="${s}-d">
     <p class="bio">${logoHtml(p, 20)}<span><b>${esc(p.name)}</b>${p.org ? ` · ${esc(p.org)}` : ''}. ${esc(p.bio)}</span></p>
     <p class="def"><span class="k">Milestone</span> ${esc(p.milestone)}</p>${def}
@@ -331,7 +331,7 @@ function renderAgg() {
     svg += `<path d="${line}" fill="none" stroke="${C.teal}" stroke-width="3"/>`;
     svg += `<line x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}" stroke="${C.muted}"/>`;
     const peak = pts.reduce((a, q) => q[1] > a[1] ? q : a);
-    caption = `People’s medians cluster around ${Math.floor(peak[0])}; the curve is smoothed with a ${bw.toFixed(1)}-year bandwidth, so read its shape, not its exact height.`;
+    caption = `Medians cluster around ${Math.floor(peak[0])}. The curve is smoothed over about ${Math.round(bw)} years: read its shape, not its height.`;
   }
   // One dot per person under the axis, stacked where years coincide
   const stack = {};
@@ -343,8 +343,8 @@ function renderAgg() {
   }
   svg += '</svg>';
   el.innerHTML = `<p class="aghead">${VIEW === 'cdf' ? 'Share of people whose median falls by each year' : 'Where people’s medians fall'}</p>${svg}
-    <p class="agcap">${esc(caption)} Each dot below the axis is one person (filled: said outright; hollow: converted); click one to see their estimate.</p>
-    <p class="agwarn">This is the spread of ${n} people’s central guesses, not a combined forecast. They are forecasting different milestones, and people who gave no median (${DATA.people.length - n} of ${DATA.people.length}) are left out.</p>`;
+    <p class="agcap">${esc(caption)} Each dot under the axis is one person: filled if they said the year outright, hollow if it was converted. Click a dot to see their estimate.</p>
+    <p class="agwarn">This shows the spread of ${n} people’s central guesses. It isn’t a combined forecast. The milestones differ from person to person, and the ${DATA.people.length - n} people who gave no median are left out.</p>`;
 }
 
 // ---------- table ----------
@@ -427,11 +427,11 @@ fetch('data.json').then(r => r.json()).then(d => {
   DATA = d;
   const m = d.meta;
   document.getElementById('method').innerHTML = `
-    <p>Transcripts come from the Dwarkesh Podcast’s own posts. Each was cut down to the passages that use timeline language (years, AGI, decades, probabilities, “how long”), with a paragraph either side; short solo essays were read in full. Claude agents pulled out every statement about when an AI milestone arrives, then grouped them by person and built percentiles only from what each person said. Every quote was then checked against its transcript word for word, and against the speaker the transcript gives, and reviewed by hand.</p>
-    <p><b>Said outright</b> means the person gave that year or that chance. <i>Converted</i> means they gave a relative figure (“in five years”, “about a decade”) and it was added to the episode date. Ranges given without odds (“5 to 20 years”) are shown as hatched bars, not turned into percentiles.</p>
-    <p>Descriptions and organisations come from how each episode introduces the person; where an episode doesn’t say, a widely known role at the time is used (Dario Amodei’s title, Ilya Sutskever’s OpenAI history, Sam Altman, Satya Nadella, Terence Tao). Logos show each person’s main organisation at the time of the episode, to help with orientation; they don’t mean the organisation endorses anything here.</p>
-    <p>Limits: people are forecasting different milestones (AGI, automating AI research, superintelligence, household robots), so the medians are not directly comparable. A statement that used none of the timeline words could have been missed. Rows marked second-hand are someone else’s report of a view, not the person’s own words. Two second-hand estimates in the source material (an unnamed frontier-lab researcher and an unnamed group of “AI skeptics”) are left out because they can’t be traced to a named person’s own words.</p>
-    <p>Link to one person’s estimate with <code>?person=</code> and their name, for example <a href="?person=andrej-karpathy">?person=andrej-karpathy</a>. Add <code>?view=cdf</code> or <code>?view=pdf</code> for the aggregate views, and <code>?sort=median</code> to sort by median.</p>`;
+    <p>Claude agents read the timing passages of each Dwarkesh Podcast transcript (years, AGI, decades, odds, with a paragraph either side) and short solo essays in full. They pulled out every statement about when an AI milestone will arrive, grouped them by person, and turned them into years only where the person’s own words allowed it. Every quote was checked word for word against its transcript and against who was speaking, then reviewed by hand.</p>
+    <p><b>Said outright</b> means the person gave that year or that chance. <i>Converted</i> means they gave a relative figure, such as “in five years”, and it was added to the episode’s date. Ranges given without odds, such as “5 to 20 years”, appear as hatched bars.</p>
+    <p>Descriptions and organisations come from each episode’s introduction of the person. Where an episode doesn’t say, the page uses a widely known role at the time: Dario Amodei’s title, Ilya Sutskever’s OpenAI history, Sam Altman, Satya Nadella and Terence Tao. Logos show each person’s main organisation when the episode aired. They help you get your bearings and don’t mean the organisation endorses anything here.</p>
+    <p>Some limits. People forecast different milestones, from automating AI research to household robots. Their medians aren’t directly comparable. A statement using none of the timing words could have been missed. Rows marked second-hand are someone else’s account of a view. Two second-hand estimates are left out because they can’t be traced to a named person: an unnamed frontier-lab researcher and a group of “AI skeptics”.</p>
+    <p>To link to one person’s estimate, add <code>?person=</code> and their name, such as <a href="?person=andrej-karpathy">?person=andrej-karpathy</a>. <code>?view=cdf</code> and <code>?view=pdf</code> open the aggregate views. <code>?sort=median</code> sorts by median.</p>`;
   readUrl();
   render();
   if (FOCUS) document.getElementById(FOCUS)?.scrollIntoView({ block: 'center' });
