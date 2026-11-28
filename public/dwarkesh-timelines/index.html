@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI timelines on the Dwarkesh Podcast</title>
+<meta name="description" content="Every AI timeline statement from the last 50 Dwarkesh Podcast episodes, plotted per person, with the quotes behind each number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #17879B; --teal-light: #5FAFBE; --teal-dark: #0F5C6B; --teal-text: #127788;
+    --text: #1A1A1A; --muted: #6B6B6B; --bg: #FAFAF7; --white: #FFFFFF; --line: #E6E6E1;
+    --tint: rgba(23, 135, 155, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; font-size: 16px; line-height: 1.45; }
+  main { max-width: 1240px; margin: 0 auto; padding: 36px 24px 72px; }
+  .wm { font-weight: 600; color: var(--teal-text); font-size: 14px; text-decoration: none; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 10px 0 8px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); max-width: 820px; margin: 0 0 18px; font-size: 17px; }
+  .facts { display: flex; gap: 32px; flex-wrap: wrap; margin: 0 0 26px; }
+  .facts div { font-size: 14px; color: var(--muted); }
+  .facts b { display: block; font-size: 26px; color: var(--text); }
+
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .controls .lab { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--white); }
+  .seg button { font: inherit; font-size: 14px; border: 0; background: none; padding: 7px 14px; cursor: pointer; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--teal-text); color: var(--white); font-weight: 600; }
+  .seg button:focus-visible { outline: 2px solid var(--teal-dark); outline-offset: -2px; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 4px 0 14px; align-items: center; }
+  .legend svg { vertical-align: middle; margin-right: 5px; }
+
+  .chart { background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+  .axis-row, .prow { display: grid; grid-template-columns: 230px 1fr 76px; align-items: center; }
+  .axis-row { position: sticky; top: 0; background: var(--white); z-index: 2; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+  .axis-row .h { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 0 14px; }
+  .axis-row .h.r { text-align: right; }
+  .prow { border-bottom: 1px solid var(--line); cursor: pointer; }
+  .prow:last-of-type { border-bottom: 0; }
+  .prow:hover, .prow:focus-visible { background: var(--tint); outline: none; }
+  .who { padding: 9px 14px; min-width: 0; }
+  .who .n { font-weight: 600; font-size: 15px; }
+  .who .m { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 10px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-left: 4px; vertical-align: 2px; }
+  .med { text-align: right; padding-right: 14px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
+  .med.conv { font-style: italic; font-weight: 400; }
+  .med.none { color: #C8C8C2; font-weight: 400; }
+  svg.plot { display: block; width: 100%; height: 44px; overflow: visible; }
+  .detail { grid-column: 1 / -1; padding: 4px 18px 16px 244px; background: var(--tint); border-bottom: 1px solid var(--line); cursor: default; }
+  .detail p { margin: 6px 0; font-size: 15px; }
+  .detail .note { font-size: 13px; color: var(--muted); }
+  .ex { list-style: none; padding: 0; margin: 8px 0 0; }
+  .ex li { margin: 0 0 12px; }
+  blockquote { margin: 0; padding: 1px 0 1px 12px; border-left: 3px solid var(--teal); font-size: 14px; }
+  .src, .ctx { font-size: 12px; color: var(--muted); margin: 3px 0 0 15px; }
+  a { color: var(--teal-text); }
+
+  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--text); color: var(--white); font-size: 13px; padding: 8px 10px; border-radius: 6px; max-width: 340px; display: none; line-height: 1.4; }
+
+  h2 { font-size: 22px; margin: 44px 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px; border-bottom: 2px solid var(--line); }
+  th.q, td.q { text-align: center; width: 54px; font-variant-numeric: tabular-nums; }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  td.nm { font-weight: 600; width: 150px; }
+  td.ms { width: 170px; } .asof { color: var(--muted); font-size: 12px; }
+  td.stated { font-weight: 700; } td.converted { font-style: italic; } td.none { color: #C8C8C2; }
+  td.q50 { background: var(--tint); }
+  td.sum { width: 44%; }
+  details summary { cursor: pointer; color: var(--teal-text); font-size: 13px; margin-top: 4px; }
+  .method { font-size: 15px; max-width: 860px; }
+  .method p { margin: 0 0 10px; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 760px) {
+    .axis-row, .prow { grid-template-columns: 120px 1fr 52px; }
+    .who .m { display: none; }
+    .detail { padding-left: 14px; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="wm" href="https://labs.aksaeri.com/">Alexander K Saeri</a>
+  <h1>AI timelines on the Dwarkesh Podcast</h1>
+  <p class="lede" id="lede">When guests on the Dwarkesh Podcast expect big AI milestones, plotted from their own words. A year appears only where what someone said supports it.</p>
+  <div class="facts" id="facts"></div>
+
+  <div class="controls">
+    <span class="lab">Sort by</span>
+    <div class="seg" role="group" aria-label="Sort rows">
+      <button type="button" data-sort="date" aria-pressed="true">When they said it</button>
+      <button type="button" data-sort="median" aria-pressed="false">Median year</button>
+    </div>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#17879B"/></svg>median, said outright</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#17879B" stroke-width="2.5"/></svg>median, converted from “in N years”</span>
+    <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke="#5FAFBE" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="5" r="3" fill="#5FAFBE"/><circle cx="32" cy="5" r="3" fill="#5FAFBE"/></svg>10%–90%</span>
+    <span><svg width="34" height="12"><defs><pattern id="lh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5FAFBE" stroke-width="2"/></pattern></defs><rect x="1" y="1" width="32" height="10" rx="3" fill="url(#lh)" stroke="#5FAFBE"/></svg>range given without odds</span>
+    <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#0F5C6B"/></svg>chance by a date</span>
+    <span><svg width="10" height="14"><line x1="5" y1="1" x2="5" y2="13" stroke="#6B6B6B" stroke-width="2"/></svg>when they said it</span>
+  </div>
+
+  <div class="chart" id="chart"></div>
+  <div id="tip" role="tooltip"></div>
+
+  <h2>All the numbers, with the quotes</h2>
+  <table id="tbl">
+    <thead><tr><th>Person</th><th>Milestone</th><th class="q">10%</th><th class="q">25%</th><th class="q">Median</th><th class="q">75%</th><th class="q">90%</th><th>Their view in one line</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>How this was made</h2>
+  <div class="method" id="method"></div>
+
+  <footer>
+    <span>Transcripts: <a href="https://www.dwarkesh.com/" target="_blank" rel="noopener">Dwarkesh Podcast</a>. Quotes are short excerpts for commentary; follow the links for the full conversations.</span>
+    <a class="wm" href="https://labs.aksaeri.com/">Alexander K Saeri</a>
+  </footer>
+</main>
+
+<script>
+const X0 = 2025, X1 = 2052;                 // shared year axis
+const TODAY = 2026 + (333 - 1) / 365.25;    // 29 Nov 2026, the build date
+const C = { teal: '#17879B', light: '#5FAFBE', dark: '#0F5C6B', muted: '#6B6B6B', line: '#E6E6E1' };
+const VB_W = 1000, VB_H = 44, MID = 22;
+const x = y => Math.max(0, Math.min(VB_W, (y - X0) / (X1 - X0) * VB_W));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmtY = y => Number.isInteger(y) ? String(y) : String(Math.floor(y));
+const monthYear = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+const BASIS = { stated: 'said outright', converted: 'converted from a relative figure (“in N years”, “a decade”) using the episode date', interpolated: 'interpolated between two of their own figures' };
+
+let DATA = null, SORT = 'date', OPEN = new Set();
+
+// Axis labels as HTML so they don't stretch with the plot width
+function axisSvg() {
+  const pos = y => `${(y - X0) / (X1 - X0) * 100}%`;
+  let s = '<div style="position:relative;height:36px">';
+  for (let y = 2025; y <= X1; y += 5) {
+    s += `<span style="position:absolute;left:${pos(y)};top:6px;transform:translateX(${y === 2025 ? '0' : '-50%'});font-size:13px;color:${C.muted}">${y}</span>`;
+  }
+  s += `<span style="position:absolute;left:${pos(TODAY)};top:22px;transform:translateX(-50%);font-size:10px;color:${C.muted}">today</span>`;
+  return s + '</div>';
+}
+
+function rowSvg(p) {
+  const pct = p.pct;
+  let s = `<svg class="plot" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="none" aria-hidden="true">`;
+  // grid every 5 years + today
+  for (let y = 2030; y < X1; y += 5) s += `<line x1="${x(y)}" y1="0" x2="${x(y)}" y2="${VB_H}" stroke="${C.line}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  s += `<line x1="${x(TODAY)}" y1="0" x2="${x(TODAY)}" y2="${VB_H}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="3,3" vector-effect="non-scaling-stroke"/>`;
+  s += '</svg>';
+  return s;
+}
+
+// Marks drawn in an HTML overlay so circles stay round when the SVG stretches.
+function marksHtml(p) {
+  const pos = y => `${(Math.max(X0, Math.min(X1, y)) - X0) / (X1 - X0) * 100}%`;
+  // A whole year ("2028") means sometime in that year, so plot it mid-year
+  const mid = y => Number.isInteger(y) ? y + 0.5 : y;
+  let h = '';
+  const said = (() => { const d = new Date(p.as_of + 'T00:00:00'); return d.getFullYear() + (d.getMonth() + 0.5) / 12; })();
+  h += `<span class="mk said" style="left:${pos(said)}" data-tip="Said ${esc(monthYear(p.as_of))}"></span>`;
+  const pc = p.pct, ys = ['p10', 'p25', 'p50', 'p75', 'p90'].filter(k => pc[k]);
+  if (ys.length >= 2) {
+    const lo = mid(pc[ys[0]].y), hi = mid(pc[ys[ys.length - 1]].y);
+    h += `<span class="mk span" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></span>`;
+  }
+  if (p.range) {
+    h += `<span class="mk rng" style="left:${pos(p.range.lo)};width:calc(${pos(p.range.hi)} - ${pos(p.range.lo)})" data-tip="Range given without odds: ${esc(p.range.label)} (${fmtY(p.range.lo)}–${fmtY(p.range.hi)})"></span>`;
+    h += `<span class="mk lbl2" style="left:${pos((p.range.lo + p.range.hi) / 2)}">${esc(p.range.label)}</span>`;
+  }
+  if (p.bound) {
+    h += `<span class="mk bnd" style="left:${pos(TODAY)};width:calc(${pos(p.bound.y)} - ${pos(TODAY)})" data-tip="Upper bound: ${esc(p.bound.label)} (by about ${fmtY(p.bound.y)})"></span>`;
+    h += `<span class="mk lbl2" style="left:${pos((TODAY + p.bound.y) / 2)}">${esc(p.bound.label)}</span>`;
+  }
+  for (const k of ys) {
+    if (k === 'p50') continue;
+    const v = pc[k];
+    h += `<span class="mk pt ${v.b}" style="left:${pos(mid(v.y))}" data-tip="${k.slice(1)}% chance by ${fmtY(v.y)} · ${esc(BASIS[v.b])}"></span>`;
+  }
+  for (const pr of p.probs) {
+    h += `<span class="mk dia" style="left:${pos(pr.y)}" data-tip="${Math.round(pr.p * 100)}% chance by about ${fmtY(pr.y)}: ${esc(pr.label)}"></span>`;
+    h += `<span class="mk lbl" style="left:${pos(pr.y)}">${Math.round(pr.p * 100)}%</span>`;
+  }
+  if (pc.p50) {
+    const v = pc.p50;
+    const beyond = v.y > X1 ? ` (off the chart at ${fmtY(v.y)})` : '';
+    h += `<span class="mk med50 ${v.b}" style="left:${pos(mid(v.y))}" data-tip="Median ${fmtY(v.y)}${beyond} · ${esc(BASIS[v.b])}"></span>`;
+  }
+  if (!ys.length && !p.range && !p.bound && !p.probs.length) {
+    h += `<span class="mk nod" style="left:calc(${pos(TODAY)} + 10px)">no dates given</span>`;
+  }
+  return h;
+}
+
+function sorted() {
+  const ps = [...DATA.people];
+  if (SORT === 'date') return ps.sort((a, b) => a.as_of.localeCompare(b.as_of) || a.name.localeCompare(b.name));
+  const med = p => p.pct.p50 ? p.pct.p50.y + 0.5 : (p.range ? (p.range.lo + p.range.hi) / 2 : Infinity);
+  return ps.sort((a, b) => med(a) - med(b) || a.as_of.localeCompare(b.as_of));
+}
+
+function excerptsHtml(p) {
+  return `<ul class="ex">${p.excerpts.map(e => `<li><blockquote>“${esc(e.text)}”</blockquote>
+    <div class="src">${esc(e.said_by)}${e.secondhand ? ` (reporting ${esc(e.holder)})` : ''} · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a> · ${esc(e.date)}${e.ts ? ' · ' + esc(e.ts) : ''}</div>
+    <div class="ctx">${esc(e.context)}</div></li>`).join('')}</ul>`;
+}
+
+function renderChart() {
+  const el = document.getElementById('chart');
+  let h = `<div class="axis-row"><div class="h">Person · milestone</div><div style="position:relative">${axisSvg()}</div><div class="h r">Median</div></div>`;
+  for (const p of sorted()) {
+    const id = 'p-' + p.name.replace(/\W+/g, '-');
+    const m = p.pct.p50;
+    const medCell = m ? `<div class="med ${m.b === 'converted' ? 'conv' : ''}">${fmtY(m.y)}</div>` : `<div class="med none">–</div>`;
+    h += `<div class="prow" tabindex="0" role="button" aria-expanded="${OPEN.has(id)}" aria-controls="${id}-d" data-id="${id}" data-tip="${esc(p.summary)}">
+      <div class="who"><div class="n">${esc(p.name)}${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</div><div class="m" title="${esc(p.milestone)}">${esc(p.milestone)}</div></div>
+      <div class="plotcell">${rowSvg(p)}<div class="marks">${marksHtml(p)}</div></div>
+      ${medCell}
+    </div>`;
+    if (OPEN.has(id)) {
+      h += `<div class="detail" id="${id}-d"><p>${esc(p.summary)}</p><p class="note">${esc(p.note)} Said ${esc(monthYear(p.as_of))}.</p>${excerptsHtml(p)}</div>`;
+    }
+  }
+  el.innerHTML = h;
+}
+
+function renderTable() {
+  const tb = document.querySelector('#tbl tbody');
+  const cell = (v, extra = '') => v ? `<td class="q ${v.b} ${extra}" title="${esc(BASIS[v.b])}">${fmtY(v.y)}</td>` : `<td class="q none ${extra}">–</td>`;
+  tb.innerHTML = sorted().map(p => `<tr>
+    <td class="nm">${esc(p.name)}${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</td>
+    <td class="ms">${esc(p.milestone)}<div class="asof">said ${esc(monthYear(p.as_of))}</div></td>
+    ${cell(p.pct.p10)}${cell(p.pct.p25)}${cell(p.pct.p50, 'q50')}${cell(p.pct.p75)}${cell(p.pct.p90)}
+    <td class="sum">${esc(p.summary)}<details><summary>${p.excerpts.length} quote${p.excerpts.length === 1 ? '' : 's'} · how the numbers were got</summary><p class="asof" style="font-size:13px">${esc(p.note)}</p>${excerptsHtml(p)}</details></td>
+  </tr>`).join('');
+}
+
+function render() { renderChart(); renderTable(); }
+
+// Interaction: sort, expand, tooltip
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  SORT = b.dataset.sort;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+});
+const chart = document.getElementById('chart');
+function toggle(row) {
+  const id = row.dataset.id;
+  OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id);
+  renderChart();
+  const again = chart.querySelector(`[data-id="${id}"]`); if (again) again.focus({ preventScroll: true });
+}
+chart.addEventListener('click', e => { const r = e.target.closest('.prow'); if (r && !e.target.closest('a')) toggle(r); });
+chart.addEventListener('keydown', e => { const r = e.target.closest('.prow'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r); } });
+const tip = document.getElementById('tip');
+chart.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t || t.closest('.detail')) { tip.style.display = 'none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = 'block';
+  const pw = tip.offsetWidth, ph = tip.offsetHeight;
+  let lx = e.clientX + 14, ly = e.clientY + 14;
+  if (lx + pw > innerWidth - 8) lx = e.clientX - pw - 14;
+  if (ly + ph > innerHeight - 8) ly = e.clientY - ph - 14;
+  tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+});
+chart.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d;
+  const m = d.meta;
+  document.getElementById('lede').textContent =
+    `Every statement about when AI milestones will arrive from the last ${m.episodes} episodes of the Dwarkesh Podcast (${monthYear(m.first)} to ${monthYear(m.last)}), plotted per person from their own words. A year appears only where what someone said supports it.`;
+  document.getElementById('facts').innerHTML =
+    `<div><b>${m.episodes}</b>episodes</div><div><b>${m.with_talk}</b>with timeline talk</div><div><b>${m.claims}</b>statements, each checked word for word</div><div><b>${d.people.length}</b>people</div>`;
+  document.getElementById('method').innerHTML = `
+    <p>Transcripts come from the Dwarkesh Podcast’s own posts. Each was cut down to the passages that use timeline language (years, AGI, decades, probabilities, “how long”), with a paragraph either side; short solo essays were read in full. Claude agents pulled out every statement about when an AI milestone arrives, then grouped them by person and built percentiles only from what each person said. Every quote was then checked against its transcript word for word, and against the speaker the transcript gives, and reviewed by hand.</p>
+    <p><b>Said outright</b> means the person gave that year or that chance. <i>Converted</i> means they gave a relative figure (“in five years”, “about a decade”) and it was added to the episode date. Ranges given without odds (“5 to 20 years”) are shown as hatched bars, not turned into percentiles.</p>
+    <p>Limits: people are forecasting different milestones (AGI, automating AI research, superintelligence, household robots), so the medians are not directly comparable. A statement that used none of the timeline words could have been missed. Rows marked second-hand are someone else’s report of a view, not the person’s own words.</p>`;
+  render();
+}).catch(() => {
+  document.getElementById('chart').innerHTML = '<p style="padding:16px">Could not load the data.</p>';
+});
+</script>
+<style>
+  .plotcell { position: relative; height: 44px; }
+  .plotcell svg.plot { position: absolute; inset: 0; }
+  .marks { position: absolute; inset: 0; }
+  .mk { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+  .mk.said { width: 2px; height: 18px; background: #6B6B6B; transform: translate(-1px, -50%); }
+  .mk.span { height: 3px; background: #5FAFBE; border-radius: 2px; transform: translate(0, -50%); }
+  .mk.rng { height: 14px; border: 1.5px solid #5FAFBE; border-radius: 4px; transform: translate(0, -50%);
+            background: repeating-linear-gradient(45deg, rgba(95,175,190,.55) 0 2px, transparent 2px 6px); }
+  .mk.bnd { height: 2px; background: #6B6B6B; transform: translate(0, -50%); }
+  .mk.bnd::after { content: ''; position: absolute; right: -2px; top: -5px; border-left: 8px solid #6B6B6B; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .mk.pt { width: 8px; height: 8px; border-radius: 50%; background: #5FAFBE; }
+  .mk.pt.converted { background: #fff; border: 2px solid #5FAFBE; }
+  .mk.med50 { width: 15px; height: 15px; border-radius: 50%; background: #17879B; box-shadow: 0 0 0 2px #fff; }
+  .mk.med50.converted { background: #fff; border: 3px solid #17879B; }
+  .mk.dia { width: 10px; height: 10px; background: #0F5C6B; transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 0 2px #fff; }
+  .mk.lbl { font-size: 11px; color: #0F5C6B; font-weight: 600; transform: translate(-50%, -165%); white-space: nowrap; }
+  .mk.lbl2 { font-size: 11px; color: #6B6B6B; transform: translate(-50%, -175%); white-space: nowrap; }
+  .mk.nod { transform: translate(0, -50%); font-size: 12px; color: #6B6B6B; font-style: italic; }
+  .mk.said, .mk.rng, .mk.bnd, .mk.pt, .mk.med50, .mk.dia { cursor: help; }
+</style>
+</body>
+</html>
