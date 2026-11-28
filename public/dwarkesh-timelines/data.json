@@ -2,7 +2,7 @@
  "meta": {
   "episodes": 50,
   "with_talk": 23,
-  "claims": 89,
+  "claims": 87,
   "first": "2025-07-10",
   "last": "2026-11-27"
  },
@@ -79,7 +79,13 @@
      "url": "https://www.dwarkesh.com/p/rsiobjections",
      "date": "2026-11-24"
     }
-   ]
+   ],
+   "org": "Dwarkesh Podcast",
+   "logo": "dwarkesh.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Host of the Dwarkesh Podcast, who interviews AI researchers, executives and historians.",
+   "definition": ""
   },
   {
    "name": "Ege Erdil",
@@ -148,7 +154,13 @@
      "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
      "date": "2026-11-27"
     }
-   ]
+   ],
+   "org": "Google DeepMind",
+   "logo": "google-deepmind.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "AI researcher at Google DeepMind, who argued the slower-takeoff side in this conversation with Daniel Kokotajlo.",
+   "definition": ""
   },
   {
    "name": "Daniel Kokotajlo",
@@ -211,7 +223,13 @@
      "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
      "date": "2026-11-27"
     }
-   ]
+   ],
+   "org": "AI Futures Project",
+   "logo": "ai-futures.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Forecaster and one of the authors at the AI Futures Project, which published the AI 2027 scenario.",
+   "definition": "fully automating the AI research process"
   },
   {
    "name": "Dario Amodei",
@@ -289,7 +307,13 @@
      "url": "https://www.dwarkesh.com/p/dario-amodei-2",
      "date": "2026-02-13"
     }
-   ]
+   ],
+   "org": "Anthropic",
+   "logo": "anthropic.png",
+   "badge": null,
+   "who_src": "general",
+   "bio": "Co-founder and CEO of Anthropic, the AI company that makes Claude.",
+   "definition": "Dario's term for powerful AI: a country of geniuses in a data center"
   },
   {
    "name": "Ryan Greenblatt",
@@ -374,7 +398,13 @@
      "url": "https://www.dwarkesh.com/p/ryan-greenblatt",
      "date": "2026-08-11"
     }
-   ]
+   ],
+   "org": "Redwood Research",
+   "logo": "redwood.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Chief scientist at Redwood Research, working on technical AI safety and security.",
+   "definition": "AIs fully automating AI R&D"
   },
   {
    "name": "Andrej Karpathy",
@@ -437,7 +467,13 @@
      "url": "https://www.dwarkesh.com/p/andrej-karpathy",
      "date": "2025-10-17"
     }
-   ]
+   ],
+   "org": "Eureka Labs",
+   "logo": null,
+   "badge": "Eureka",
+   "who_src": "episode",
+   "bio": "AI researcher who was part of early OpenAI and led Tesla’s self-driving work from 2017 to 2022, and now works on AI education at Eureka Labs.",
+   "definition": ""
   },
   {
    "name": "Beren Millidge",
@@ -489,7 +525,13 @@
      "url": "https://www.dwarkesh.com/p/john-beren-charlie",
      "date": "2026-09-11"
     }
-   ]
+   ],
+   "org": "Zyphra",
+   "logo": "zyphra.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "CTO of Zyphra, a company developing open-source AI models.",
+   "definition": "AI that dominates top human experts across every field of work done over a computer"
   },
   {
    "name": "John Schulman",
@@ -541,7 +583,13 @@
      "url": "https://www.dwarkesh.com/p/john-beren-charlie",
      "date": "2026-09-11"
     }
-   ]
+   ],
+   "org": "Thinking Machines Lab",
+   "logo": "thinking-machines.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Chief scientist at Thinking Machines Lab; a co-founder of OpenAI who led the RLHF work behind ChatGPT.",
+   "definition": "AI gives AI researchers 10x total productivity uplift, so a breakthrough that takes a year now takes a month"
   },
   {
    "name": "Charlie O'Neill",
@@ -581,7 +629,13 @@
      "url": "https://www.dwarkesh.com/p/john-beren-charlie",
      "date": "2026-09-11"
     }
-   ]
+   ],
+   "org": "Baseten",
+   "logo": "baseten.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Head of model training at Baseten.",
+   "definition": "AI that dominates top human experts across every field of work done over a computer, including long-horizon work (Beren: basically ASI)"
   },
   {
    "name": "Paul Christiano",
@@ -667,7 +721,13 @@
      "url": "https://www.dwarkesh.com/p/paul-christiano-2",
      "date": "2026-11-16"
     }
-   ]
+   ],
+   "org": "Alignment Research Center",
+   "logo": "arc.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Head of the Alignment Research Center; previously head of AI safety at the US AI Safety Institute, and before that led alignment at OpenAI, where he invented RLHF.",
+   "definition": "AI systems much better than humans at almost everything, which humans would have little chance of competing with or controlling"
   },
   {
    "name": "Ilya Sutskever",
@@ -718,7 +778,13 @@
      "url": "https://www.dwarkesh.com/p/ilya-sutskever-2",
      "date": "2025-11-25"
     }
-   ]
+   ],
+   "org": "Safe Superintelligence (SSI)",
+   "logo": null,
+   "badge": "SSI",
+   "who_src": "general",
+   "bio": "Co-founder of Safe Superintelligence (SSI); previously a co-founder and chief scientist of OpenAI.",
+   "definition": "A system that can learn as well as a human and subsequently, as a result, become superhuman"
   },
   {
    "name": "Adam Marblestone",
@@ -759,7 +825,13 @@
      "url": "https://www.dwarkesh.com/p/adam-marblestone",
      "date": "2025-12-30"
     }
-   ]
+   ],
+   "org": "Convergent Research",
+   "logo": "convergent.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "CEO of Convergent Research and a former neuroscience research scientist at Google DeepMind, whose work spans brain–computer interfaces, quantum computing and nanotech.",
+   "definition": ""
   },
   {
    "name": "Sam Altman",
@@ -789,7 +861,13 @@
      "url": "https://www.dwarkesh.com/p/satya-nadella-2",
      "date": "2025-11-12"
     }
-   ]
+   ],
+   "org": "OpenAI",
+   "logo": "openai.png",
+   "badge": null,
+   "who_src": "general",
+   "bio": "CEO of OpenAI. He isn’t a guest here: his view comes from Dwarkesh’s paraphrase in the Satya Nadella episode.",
+   "definition": "The kind of thing Sam anticipates, as discussed with Nadella"
   },
   {
    "name": "Sergey Levine",
@@ -819,73 +897,13 @@
      "url": "https://www.dwarkesh.com/p/sergey-levine",
      "date": "2025-09-12"
     }
-   ]
-  },
-  {
-   "name": "AI skeptics",
-   "milestone": "Superintelligence",
-   "as_of": "2026-11-24",
-   "summary": "As reported by Dwarkesh, skeptics concede about a 10% chance of superintelligence in three years and 20% in four.",
-   "note": "10% within three years of Nov 2026 gives p10 about 2029. The 20% by four years is not close to p25, so it is not used. This is an unnamed group reported secondhand.",
-   "secondhand": true,
-   "pct": {
-    "p10": {
-     "y": 2029.0,
-     "b": "converted"
-    }
-   },
-   "range": null,
-   "bound": null,
-   "probs": [
-    {
-     "y": 2030.9,
-     "p": 0.2,
-     "label": "20% within four years"
-    }
    ],
-   "excerpts": [
-    {
-     "text": "it’s like, I give a 10% chance, or I give you 20% chance that we’ll have superintelligence in three years or four years. And that’s a lot. That’s not even that much lower than my probability.",
-     "said_by": "Dwarkesh Patel",
-     "holder": "AI skeptics",
-     "secondhand": true,
-     "context": "Dwarkesh reports what skeptics concede when pressed in conversation; the range is 10-20% for three to four years.",
-     "ts": "01:03:57",
-     "title": "Responding to objections to recursive self-improvement",
-     "url": "https://www.dwarkesh.com/p/rsiobjections",
-     "date": "2026-11-24"
-    }
-   ]
-  },
-  {
-   "name": "Unnamed frontier lab researcher",
-   "milestone": "AI solving a Millennium Prize Problem",
-   "as_of": "2026-09-17",
-   "summary": "Reported by Noam Brown as betting it would take until 2030 for AI to solve a Millennium Prize Problem; the result came sooner.",
-   "note": "'It would take until 2030' is read as a central expectation of 2030; he also bet it would pass 2027. Secondhand and already overtaken by events.",
-   "secondhand": true,
-   "pct": {
-    "p50": {
-     "y": 2030.0,
-     "b": "converted"
-    }
-   },
-   "range": null,
-   "bound": null,
-   "probs": [],
-   "excerpts": [
-    {
-     "text": "he was willing to bet me $1,000 that it would take past 2027. He thought it would take until 2030, and I took that bet.",
-     "said_by": "Noam Brown",
-     "holder": "Unnamed frontier lab researcher",
-     "secondhand": true,
-     "context": "Noam recounts a researcher at a frontier lab who bet it would take until 2030; Noam took the bet and the result came earlier.",
-     "ts": "",
-     "title": "Noam Brown – Agent swarms, alignment, & recursive self-improvement",
-     "url": "https://www.dwarkesh.com/p/noam-brown",
-     "date": "2026-09-17"
-    }
-   ]
+   "org": "Physical Intelligence",
+   "logo": "physical-intelligence.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Robotics researcher and co-founder of Physical Intelligence, which works on general-purpose robots.",
+   "definition": "Robots able to run households entirely autonomously"
   },
   {
    "name": "Noam Brown",
@@ -932,7 +950,13 @@
      "url": "https://www.dwarkesh.com/p/noam-brown",
      "date": "2026-09-17"
     }
-   ]
+   ],
+   "org": "OpenAI",
+   "logo": "openai.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Researcher at OpenAI and one of the foundational contributors to its o1 reasoning models.",
+   "definition": "AI solves a Millennium Prize Problem (Navier-Stokes), his earlier expectation before it happened"
   },
   {
    "name": "Elon Musk",
@@ -973,7 +997,13 @@
      "url": "https://www.dwarkesh.com/p/elon-musk",
      "date": "2026-02-05"
     }
-   ]
+   ],
+   "org": "xAI",
+   "logo": "xai.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Runs xAI, SpaceX and Tesla; xAI makes the Grok models.",
+   "definition": ""
   },
   {
    "name": "Satya Nadella",
@@ -1002,7 +1032,13 @@
      "url": "https://www.dwarkesh.com/p/satya-nadella-2",
      "date": "2025-11-12"
     }
-   ]
+   ],
+   "org": "Microsoft",
+   "logo": "microsoft.png",
+   "badge": null,
+   "who_src": "general",
+   "bio": "CEO of Microsoft.",
+   "definition": "Economic growth equivalent to what the Industrial Revolution took 150-200 years to produce"
   },
   {
    "name": "Terence Tao",
@@ -1041,7 +1077,13 @@
      "url": "https://www.dwarkesh.com/p/terence-tao",
      "date": "2026-03-20"
     }
-   ]
+   ],
+   "org": "UCLA",
+   "logo": null,
+   "badge": "UCLA",
+   "who_src": "general",
+   "bio": "Mathematician at UCLA and Fields Medal winner, now closely following how AI is changing mathematical research.",
+   "definition": "AI can do much of what math students currently do and what goes into papers today"
   },
   {
    "name": "Richard Sutton",
@@ -1066,7 +1108,13 @@
      "url": "https://www.dwarkesh.com/p/richard-sutton",
      "date": "2025-09-26"
     }
-   ]
+   ],
+   "org": null,
+   "logo": null,
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Pioneer of reinforcement learning, winner of the 2024 Turing Award and author of the essay “The Bitter Lesson”.",
+   "definition": "Researchers figure out how intelligence works, build superintelligence, and the most intelligent things gain resources and power (succession to digital intelligence)"
   },
   {
    "name": "Ajeya Cotra",
@@ -1091,7 +1139,13 @@
      "url": "https://www.dwarkesh.com/p/ajeya-cotra",
      "date": "2026-09-01"
     }
-   ]
+   ],
+   "org": "METR",
+   "logo": "metr.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Researcher at METR working on loss-of-control risks from advanced AI; previously led the technical AI safety programme at what is now Coefficient Giving.",
+   "definition": ""
   },
   {
    "name": "Dylan Patel",
@@ -1116,7 +1170,13 @@
      "url": "https://www.dwarkesh.com/p/dylan-patel-3",
      "date": "2026-08-25"
     }
-   ]
+   ],
+   "org": "SemiAnalysis",
+   "logo": "semianalysis.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Founder of SemiAnalysis, which researches semiconductors and AI compute.",
+   "definition": "Recursive self-improvement regime or world economy growing at 10% a year"
   },
   {
    "name": "Grant Sanderson",
@@ -1152,7 +1212,13 @@
      "url": "https://www.dwarkesh.com/p/grant-sanderson-2",
      "date": "2026-06-30"
     }
-   ]
+   ],
+   "org": "3Blue1Brown",
+   "logo": "3blue1brown.png",
+   "badge": null,
+   "who_src": "episode",
+   "bio": "Creator of the maths YouTube channel 3Blue1Brown, now documenting AI’s progress in mathematics.",
+   "definition": ""
   }
  ]
 }

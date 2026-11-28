@@ -34,22 +34,41 @@
   .legend svg { vertical-align: middle; margin-right: 5px; }
 
   .chart { background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
-  .axis-row, .prow { display: grid; grid-template-columns: 230px 1fr 76px; align-items: center; }
+  .axis-row, .prow { display: grid; grid-template-columns: 270px 1fr 76px; align-items: center; }
   .axis-row { position: sticky; top: 0; background: var(--white); z-index: 2; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
   .axis-row .h { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 0 14px; }
   .axis-row .h.r { text-align: right; }
   .prow { border-bottom: 1px solid var(--line); cursor: pointer; }
   .prow:last-of-type { border-bottom: 0; }
   .prow:hover, .prow:focus-visible { background: var(--tint); outline: none; }
-  .who { padding: 9px 14px; min-width: 0; }
-  .who .n { font-weight: 600; font-size: 15px; }
-  .who .m { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prow { height: 64px; }
+  .who { padding: 6px 14px; min-width: 0; }
+  .who .n { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; }
+  .who .m { font-size: 12px; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+  img.lg { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; vertical-align: -4px; }
+  .lgb { font-size: 9px; font-weight: 700; letter-spacing: .02em; color: var(--muted); border: 1px solid #C8C8C2; border-radius: 4px; padding: 1px 3px; flex-shrink: 0; line-height: 14px; }
+  .lg-none { display: inline-block; width: 18px; flex-shrink: 0; }
+  .prow.hl { box-shadow: inset 4px 0 0 var(--teal); }
+  .detail .bio { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin-top: 4px; }
+  .detail .bio img.lg { width: 20px; height: 20px; margin-top: 1px; }
+  .detail .def { font-size: 14px; }
+  .detail .def .k { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .detail .link { font-size: 13px; }
+  button.copy { font: inherit; font-size: 12px; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); cursor: pointer; color: var(--teal-text); }
+  .nmw { display: inline-flex; gap: 6px; align-items: center; }
+  .agg { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 8px; }
+  .agg svg { width: 100%; height: auto; display: block; font-family: Inter, sans-serif; }
+  .aghead { font-weight: 600; margin: 0 0 6px; }
+  .agcap { font-size: 14px; margin: 6px 0; }
+  .agwarn { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .agdot circle { cursor: pointer; }
+  [hidden] { display: none !important; }
   .tag { font-size: 10px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-left: 4px; vertical-align: 2px; }
   .med { text-align: right; padding-right: 14px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
   .med.conv { font-style: italic; font-weight: 400; }
   .med.none { color: #C8C8C2; font-weight: 400; }
   svg.plot { display: block; width: 100%; height: 44px; overflow: visible; }
-  .detail { grid-column: 1 / -1; padding: 4px 18px 16px 244px; background: var(--tint); border-bottom: 1px solid var(--line); cursor: default; }
+  .detail { grid-column: 1 / -1; padding: 8px 18px 16px 284px; background: var(--tint); border-bottom: 1px solid var(--line); cursor: default; }
   .detail p { margin: 6px 0; font-size: 15px; }
   .detail .note { font-size: 13px; color: var(--muted); }
   .ex { list-style: none; padding: 0; margin: 8px 0 0; }
@@ -76,8 +95,9 @@
   footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
   @media (max-width: 760px) {
-    .axis-row, .prow { grid-template-columns: 120px 1fr 52px; }
-    .who .m { display: none; }
+    .axis-row, .prow { grid-template-columns: 130px 1fr 52px; }
+    .who .m { -webkit-line-clamp: 1; }
+    .who .n { font-size: 13px; }
     .detail { padding-left: 14px; }
     h1 { font-size: 26px; }
   }
@@ -91,8 +111,14 @@
   <div class="facts" id="facts"></div>
 
   <div class="controls">
-    <span class="lab">Sort by</span>
-    <div class="seg" role="group" aria-label="Sort rows">
+    <span class="lab">View</span>
+    <div class="seg" id="viewSeg" role="group" aria-label="Choose view">
+      <button type="button" data-view="people" aria-pressed="true">Each person</button>
+      <button type="button" data-view="cdf" aria-pressed="false">All medians: CDF</button>
+      <button type="button" data-view="pdf" aria-pressed="false">All medians: PDF</button>
+    </div>
+    <span class="lab" id="sortLab" style="margin-left:12px">Sort by</span>
+    <div class="seg" id="sortSeg" role="group" aria-label="Sort rows">
       <button type="button" data-sort="date" aria-pressed="true">When they said it</button>
       <button type="button" data-sort="median" aria-pressed="false">Median year</button>
     </div>
@@ -107,6 +133,7 @@
   </div>
 
   <div class="chart" id="chart"></div>
+  <div class="agg" id="agg" hidden></div>
   <div id="tip" role="tooltip"></div>
 
   <h2>All the numbers, with the quotes</h2>
@@ -127,18 +154,45 @@
 <script>
 const X0 = 2025, X1 = 2052;                 // shared year axis
 const TODAY = 2026 + (333 - 1) / 365.25;    // 29 Nov 2026, the build date
-const C = { teal: '#17879B', light: '#5FAFBE', dark: '#0F5C6B', muted: '#6B6B6B', line: '#E6E6E1' };
-const VB_W = 1000, VB_H = 44, MID = 22;
+const C = { teal: '#17879B', light: '#5FAFBE', dark: '#0F5C6B', muted: '#6B6B6B', line: '#E6E6E1', text: '#1A1A1A' };
+const VB_W = 1000, VB_H = 64;
 const x = y => Math.max(0, Math.min(VB_W, (y - X0) / (X1 - X0) * VB_W));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmtY = y => Number.isInteger(y) ? String(y) : String(Math.floor(y));
+const mid = y => Number.isInteger(y) ? y + 0.5 : y;   // "2028" means sometime in 2028
 const monthYear = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+const slug = name => name.toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const BASIS = { stated: 'said outright', converted: 'converted from a relative figure (“in N years”, “a decade”) using the episode date', interpolated: 'interpolated between two of their own figures' };
 
-let DATA = null, SORT = 'date', OPEN = new Set();
+let DATA = null, SORT = 'date', VIEW = 'people', OPEN = new Set(), FOCUS = null;
 
-// Axis labels as HTML so they don't stretch with the plot width
-function axisSvg() {
+// ---------- URL state: ?person=dario-amodei&sort=median&view=cdf ----------
+function readUrl() {
+  const q = new URLSearchParams(location.search);
+  if (['date', 'median'].includes(q.get('sort'))) SORT = q.get('sort');
+  if (['people', 'cdf', 'pdf'].includes(q.get('view'))) VIEW = q.get('view');
+  const person = q.get('person');
+  if (person && DATA.people.some(p => slug(p.name) === person)) {
+    FOCUS = person; OPEN.add(person); VIEW = 'people';
+  }
+}
+function writeUrl() {
+  const q = new URLSearchParams();
+  if (VIEW !== 'people') q.set('view', VIEW);
+  if (SORT !== 'date') q.set('sort', SORT);
+  if (VIEW === 'people' && FOCUS && OPEN.has(FOCUS)) q.set('person', FOCUS);
+  const s = q.toString();
+  history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+}
+const personUrl = p => `${location.origin}${location.pathname}?person=${slug(p.name)}`;
+
+// ---------- small pieces ----------
+function logoHtml(p, size = 18) {
+  if (p.logo) return `<img class="lg" src="logos/${esc(p.logo)}" width="${size}" height="${size}" alt="" title="${esc(p.org)}">`;
+  if (p.badge) return `<span class="lgb" title="${esc(p.org)}">${esc(p.badge)}</span>`;
+  return `<span class="lg-none"></span>`;
+}
+function axisHtml() {
   const pos = y => `${(y - X0) / (X1 - X0) * 100}%`;
   let s = '<div style="position:relative;height:36px">';
   for (let y = 2025; y <= X1; y += 5) {
@@ -147,22 +201,16 @@ function axisSvg() {
   s += `<span style="position:absolute;left:${pos(TODAY)};top:22px;transform:translateX(-50%);font-size:10px;color:${C.muted}">today</span>`;
   return s + '</div>';
 }
-
-function rowSvg(p) {
-  const pct = p.pct;
+function gridSvg() {
   let s = `<svg class="plot" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="none" aria-hidden="true">`;
-  // grid every 5 years + today
   for (let y = 2030; y < X1; y += 5) s += `<line x1="${x(y)}" y1="0" x2="${x(y)}" y2="${VB_H}" stroke="${C.line}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   s += `<line x1="${x(TODAY)}" y1="0" x2="${x(TODAY)}" y2="${VB_H}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="3,3" vector-effect="non-scaling-stroke"/>`;
-  s += '</svg>';
-  return s;
+  return s + '</svg>';
 }
 
-// Marks drawn in an HTML overlay so circles stay round when the SVG stretches.
+// Marks drawn in an HTML overlay so circles stay round when the grid SVG stretches.
 function marksHtml(p) {
   const pos = y => `${(Math.max(X0, Math.min(X1, y)) - X0) / (X1 - X0) * 100}%`;
-  // A whole year ("2028") means sometime in that year, so plot it mid-year
-  const mid = y => Number.isInteger(y) ? y + 0.5 : y;
   let h = '';
   const said = (() => { const d = new Date(p.as_of + 'T00:00:00'); return d.getFullYear() + (d.getMonth() + 0.5) / 12; })();
   h += `<span class="mk said" style="left:${pos(said)}" data-tip="Said ${esc(monthYear(p.as_of))}"></span>`;
@@ -190,8 +238,7 @@ function marksHtml(p) {
   }
   if (pc.p50) {
     const v = pc.p50;
-    const beyond = v.y > X1 ? ` (off the chart at ${fmtY(v.y)})` : '';
-    h += `<span class="mk med50 ${v.b}" style="left:${pos(mid(v.y))}" data-tip="Median ${fmtY(v.y)}${beyond} · ${esc(BASIS[v.b])}"></span>`;
+    h += `<span class="mk med50 ${v.b}" style="left:${pos(mid(v.y))}" data-tip="Median ${fmtY(v.y)} · ${esc(BASIS[v.b])}"></span>`;
   }
   if (!ys.length && !p.range && !p.bound && !p.probs.length) {
     h += `<span class="mk nod" style="left:calc(${pos(TODAY)} + 10px)">no dates given</span>`;
@@ -202,7 +249,7 @@ function marksHtml(p) {
 function sorted() {
   const ps = [...DATA.people];
   if (SORT === 'date') return ps.sort((a, b) => a.as_of.localeCompare(b.as_of) || a.name.localeCompare(b.name));
-  const med = p => p.pct.p50 ? p.pct.p50.y + 0.5 : (p.range ? (p.range.lo + p.range.hi) / 2 : Infinity);
+  const med = p => p.pct.p50 ? mid(p.pct.p50.y) : (p.range ? (p.range.lo + p.range.hi) / 2 : Infinity);
   return ps.sort((a, b) => med(a) - med(b) || a.as_of.localeCompare(b.as_of));
 }
 
@@ -212,56 +259,161 @@ function excerptsHtml(p) {
     <div class="ctx">${esc(e.context)}</div></li>`).join('')}</ul>`;
 }
 
+function detailHtml(p) {
+  const s = slug(p.name);
+  const def = p.definition && p.definition.toLowerCase() !== p.milestone.toLowerCase()
+    ? `<p class="def"><span class="k">As defined in the conversation</span> ${esc(p.definition)}</p>` : '';
+  return `<div class="detail" id="${s}-d">
+    <p class="bio">${logoHtml(p, 20)}<span><b>${esc(p.name)}</b>${p.org ? ` · ${esc(p.org)}` : ''}. ${esc(p.bio)}</span></p>
+    <p class="def"><span class="k">Milestone</span> ${esc(p.milestone)}</p>${def}
+    <p>${esc(p.summary)}</p>
+    <p class="note">${esc(p.note)} Said ${esc(monthYear(p.as_of))}.</p>
+    <p class="link"><a href="${esc(personUrl(p))}">Link to this estimate</a> <button type="button" class="copy" data-url="${esc(personUrl(p))}">Copy link</button></p>
+    ${excerptsHtml(p)}</div>`;
+}
+
+// ---------- per-person chart ----------
 function renderChart() {
   const el = document.getElementById('chart');
-  let h = `<div class="axis-row"><div class="h">Person · milestone</div><div style="position:relative">${axisSvg()}</div><div class="h r">Median</div></div>`;
+  let h = `<div class="axis-row"><div class="h">Person · milestone</div><div style="position:relative">${axisHtml()}</div><div class="h r">Median</div></div>`;
   for (const p of sorted()) {
-    const id = 'p-' + p.name.replace(/\W+/g, '-');
+    const s = slug(p.name), open = OPEN.has(s);
     const m = p.pct.p50;
     const medCell = m ? `<div class="med ${m.b === 'converted' ? 'conv' : ''}">${fmtY(m.y)}</div>` : `<div class="med none">–</div>`;
-    h += `<div class="prow" tabindex="0" role="button" aria-expanded="${OPEN.has(id)}" aria-controls="${id}-d" data-id="${id}" data-tip="${esc(p.summary)}">
-      <div class="who"><div class="n">${esc(p.name)}${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</div><div class="m" title="${esc(p.milestone)}">${esc(p.milestone)}</div></div>
-      <div class="plotcell">${rowSvg(p)}<div class="marks">${marksHtml(p)}</div></div>
+    h += `<div class="prow${FOCUS === s ? ' hl' : ''}" id="${s}" tabindex="0" role="button" aria-expanded="${open}" aria-controls="${s}-d" data-id="${s}" data-tip="${esc(p.summary)}">
+      <div class="who"><div class="n">${logoHtml(p)}<span>${esc(p.name)}</span>${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</div><div class="m" title="${esc(p.milestone)}">${esc(p.milestone)}</div></div>
+      <div class="plotcell">${gridSvg()}<div class="marks">${marksHtml(p)}</div></div>
       ${medCell}
     </div>`;
-    if (OPEN.has(id)) {
-      h += `<div class="detail" id="${id}-d"><p>${esc(p.summary)}</p><p class="note">${esc(p.note)} Said ${esc(monthYear(p.as_of))}.</p>${excerptsHtml(p)}</div>`;
-    }
+    if (open) h += detailHtml(p);
   }
   el.innerHTML = h;
 }
 
+// ---------- aggregate: the spread of everyone's medians ----------
+function medianSet() {
+  return DATA.people.filter(p => p.pct.p50).map(p => ({ p, y: mid(p.pct.p50.y), b: p.pct.p50.b }))
+    .sort((a, b) => a.y - b.y);
+}
+function renderAgg() {
+  const el = document.getElementById('agg');
+  const ms = medianSet(), n = ms.length;
+  const W = 1000, H = 400, L = 64, R = 24, T = 24, B = 92;
+  const sx = y => L + (Math.max(X0, Math.min(X1, y)) - X0) / (X1 - X0) * (W - L - R);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${VIEW === 'cdf' ? 'Cumulative share of people whose median falls by each year' : 'Smoothed density of people’s medians by year'}">`;
+  for (let y = 2025; y <= X1; y += 5) {
+    svg += `<line x1="${sx(y)}" y1="${T}" x2="${sx(y)}" y2="${H - B}" stroke="${C.line}"/>`;
+    svg += `<text x="${sx(y)}" y="${H - B + 22}" font-size="14" fill="${C.muted}" text-anchor="middle">${y}</text>`;
+  }
+  svg += `<line x1="${sx(TODAY)}" y1="${T}" x2="${sx(TODAY)}" y2="${H - B}" stroke="${C.muted}" stroke-dasharray="3,3"/>`;
+  svg += `<text x="${sx(TODAY)}" y="${T - 8}" font-size="11" fill="${C.muted}" text-anchor="middle">today</text>`;
+  const plotH = H - B - T, sy = v => H - B - v * plotH;
+  let caption = '';
+  if (VIEW === 'cdf') {
+    for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+      svg += `<line x1="${L}" y1="${sy(v)}" x2="${W - R}" y2="${sy(v)}" stroke="${C.line}"/>`;
+      svg += `<text x="${L - 10}" y="${sy(v) + 5}" font-size="13" fill="${C.muted}" text-anchor="end">${v * 100}%</text>`;
+    }
+    let d = `M${sx(X0)},${sy(0)}`;
+    ms.forEach((m, i) => { d += ` H${sx(m.y)} V${sy((i + 1) / n)}`; });
+    d += ` H${sx(X1)}`;
+    svg += `<path d="${d}" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>`;
+    const half = ms[Math.ceil(n / 2) - 1];
+    svg += `<line x1="${L}" y1="${sy(0.5)}" x2="${W - R}" y2="${sy(0.5)}" stroke="${C.dark}" stroke-dasharray="2,4"/>`;
+    caption = `Half of the ${n} people with a median put it in ${fmtY(half.p.pct.p50.y)} or earlier.`;
+  } else {
+    // Gaussian kernel density, Silverman's rule for the bandwidth
+    const ys = ms.map(m => m.y), mean = ys.reduce((a, b) => a + b, 0) / n;
+    const sd = Math.sqrt(ys.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
+    const bw = 1.06 * sd * Math.pow(n, -0.2);
+    const pts = [];
+    for (let y = X0; y <= X1 + 1e-9; y += 0.1) {
+      const dens = ys.reduce((a, v) => a + Math.exp(-0.5 * ((y - v) / bw) ** 2), 0) / (n * bw * Math.sqrt(2 * Math.PI));
+      pts.push([y, dens]);
+    }
+    const mx = Math.max(...pts.map(q => q[1]));
+    const line = pts.map(([y, d], i) => `${i ? 'L' : 'M'}${sx(y).toFixed(1)},${sy(d / mx * 0.92).toFixed(1)}`).join(' ');
+    svg += `<path d="${line} L${sx(X1)},${sy(0)} L${sx(X0)},${sy(0)} Z" fill="rgba(23,135,155,0.14)"/>`;
+    svg += `<path d="${line}" fill="none" stroke="${C.teal}" stroke-width="3"/>`;
+    svg += `<line x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}" stroke="${C.muted}"/>`;
+    const peak = pts.reduce((a, q) => q[1] > a[1] ? q : a);
+    caption = `People’s medians cluster around ${Math.floor(peak[0])}; the curve is smoothed with a ${bw.toFixed(1)}-year bandwidth, so read its shape, not its exact height.`;
+  }
+  // One dot per person under the axis, stacked where years coincide
+  const stack = {};
+  for (const m of ms) {
+    const key = Math.round(m.y * 2) / 2;
+    const k = stack[key] = (stack[key] || 0) + 1;
+    const cy = H - B + 38 + (k - 1) * 13;
+    svg += `<a href="?person=${slug(m.p.name)}" class="agdot" data-person="${slug(m.p.name)}"><circle cx="${sx(m.y)}" cy="${cy}" r="5.5" fill="${m.b === 'stated' ? C.teal : '#fff'}" stroke="${C.teal}" stroke-width="2.5" data-tip="${esc(m.p.name)}: median ${fmtY(m.p.pct.p50.y)} (${esc(m.p.milestone)})"/></a>`;
+  }
+  svg += '</svg>';
+  el.innerHTML = `<p class="aghead">${VIEW === 'cdf' ? 'Share of people whose median falls by each year' : 'Where people’s medians fall'}</p>${svg}
+    <p class="agcap">${esc(caption)} Each dot below the axis is one person (filled: said outright; hollow: converted); click one to see their estimate.</p>
+    <p class="agwarn">This is the spread of ${n} people’s central guesses, not a combined forecast. They are forecasting different milestones, and people who gave no median (${DATA.people.length - n} of ${DATA.people.length}) are left out.</p>`;
+}
+
+// ---------- table ----------
 function renderTable() {
   const tb = document.querySelector('#tbl tbody');
   const cell = (v, extra = '') => v ? `<td class="q ${v.b} ${extra}" title="${esc(BASIS[v.b])}">${fmtY(v.y)}</td>` : `<td class="q none ${extra}">–</td>`;
   tb.innerHTML = sorted().map(p => `<tr>
-    <td class="nm">${esc(p.name)}${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</td>
+    <td class="nm"><span class="nmw">${logoHtml(p)}<span>${esc(p.name)}</span></span>${p.secondhand ? '<span class="tag">second-hand</span>' : ''}</td>
     <td class="ms">${esc(p.milestone)}<div class="asof">said ${esc(monthYear(p.as_of))}</div></td>
     ${cell(p.pct.p10)}${cell(p.pct.p25)}${cell(p.pct.p50, 'q50')}${cell(p.pct.p75)}${cell(p.pct.p90)}
-    <td class="sum">${esc(p.summary)}<details><summary>${p.excerpts.length} quote${p.excerpts.length === 1 ? '' : 's'} · how the numbers were got</summary><p class="asof" style="font-size:13px">${esc(p.note)}</p>${excerptsHtml(p)}</details></td>
+    <td class="sum">${esc(p.summary)}<details><summary>${p.excerpts.length} quote${p.excerpts.length === 1 ? '' : 's'} · how the numbers were got</summary><p class="asof" style="font-size:13px">${esc(p.bio)} ${esc(p.note)}</p>${excerptsHtml(p)}</details></td>
   </tr>`).join('');
 }
 
-function render() { renderChart(); renderTable(); }
+function render() {
+  const people = VIEW === 'people';
+  document.getElementById('chart').hidden = !people;
+  document.querySelector('.legend').hidden = !people;
+  document.getElementById('agg').hidden = people;
+  document.getElementById('sortSeg').style.visibility = people ? 'visible' : 'hidden';
+  document.getElementById('sortLab').style.visibility = people ? 'visible' : 'hidden';
+  document.querySelectorAll('#viewSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
+  document.querySelectorAll('#sortSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === SORT)));
+  if (people) renderChart(); else renderAgg();
+  renderTable();
+  writeUrl();
+}
 
-// Interaction: sort, expand, tooltip
-document.querySelector('.seg').addEventListener('click', e => {
+// ---------- interaction ----------
+document.getElementById('viewSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  SORT = b.dataset.sort;
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  render();
+  VIEW = b.dataset.view; render();
+});
+document.getElementById('sortSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  SORT = b.dataset.sort; render();
 });
 const chart = document.getElementById('chart');
 function toggle(row) {
-  const id = row.dataset.id;
-  OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id);
-  renderChart();
-  const again = chart.querySelector(`[data-id="${id}"]`); if (again) again.focus({ preventScroll: true });
+  const s = row.dataset.id;
+  if (OPEN.has(s)) { OPEN.delete(s); if (FOCUS === s) FOCUS = null; }
+  else { OPEN.add(s); FOCUS = s; }
+  renderChart(); writeUrl();
+  const again = document.getElementById(s); if (again) again.focus({ preventScroll: true });
 }
-chart.addEventListener('click', e => { const r = e.target.closest('.prow'); if (r && !e.target.closest('a')) toggle(r); });
-chart.addEventListener('keydown', e => { const r = e.target.closest('.prow'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r); } });
+chart.addEventListener('click', e => {
+  const c = e.target.closest('button.copy');
+  if (c) {
+    navigator.clipboard?.writeText(c.dataset.url).then(() => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy link'; }, 1500); });
+    return;
+  }
+  if (e.target.closest('.detail')) return;
+  const r = e.target.closest('.prow'); if (r && !e.target.closest('a')) toggle(r);
+});
+chart.addEventListener('keydown', e => { const r = e.target.closest('.prow'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r); } });
+document.getElementById('agg').addEventListener('click', e => {
+  const a = e.target.closest('a.agdot'); if (!a) return;
+  e.preventDefault();
+  VIEW = 'people'; FOCUS = a.dataset.person; OPEN.add(FOCUS);
+  render(); document.getElementById(FOCUS)?.scrollIntoView({ block: 'center' });
+});
 const tip = document.getElementById('tip');
-chart.addEventListener('mousemove', e => {
+function showTip(e) {
   const t = e.target.closest('[data-tip]');
   if (!t || t.closest('.detail')) { tip.style.display = 'none'; return; }
   tip.textContent = t.dataset.tip; tip.style.display = 'block';
@@ -270,8 +422,12 @@ chart.addEventListener('mousemove', e => {
   if (lx + pw > innerWidth - 8) lx = e.clientX - pw - 14;
   if (ly + ph > innerHeight - 8) ly = e.clientY - ph - 14;
   tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
-});
-chart.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+}
+for (const id of ['chart', 'agg']) {
+  const el = document.getElementById(id);
+  el.addEventListener('mousemove', showTip);
+  el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+}
 
 fetch('data.json').then(r => r.json()).then(d => {
   DATA = d;
@@ -283,14 +439,19 @@ fetch('data.json').then(r => r.json()).then(d => {
   document.getElementById('method').innerHTML = `
     <p>Transcripts come from the Dwarkesh Podcast’s own posts. Each was cut down to the passages that use timeline language (years, AGI, decades, probabilities, “how long”), with a paragraph either side; short solo essays were read in full. Claude agents pulled out every statement about when an AI milestone arrives, then grouped them by person and built percentiles only from what each person said. Every quote was then checked against its transcript word for word, and against the speaker the transcript gives, and reviewed by hand.</p>
     <p><b>Said outright</b> means the person gave that year or that chance. <i>Converted</i> means they gave a relative figure (“in five years”, “about a decade”) and it was added to the episode date. Ranges given without odds (“5 to 20 years”) are shown as hatched bars, not turned into percentiles.</p>
-    <p>Limits: people are forecasting different milestones (AGI, automating AI research, superintelligence, household robots), so the medians are not directly comparable. A statement that used none of the timeline words could have been missed. Rows marked second-hand are someone else’s report of a view, not the person’s own words.</p>`;
+    <p>Descriptions and organisations come from how each episode introduces the person; where an episode doesn’t say, a widely known role at the time is used (Dario Amodei’s title, Ilya Sutskever’s OpenAI history, Sam Altman, Satya Nadella, Terence Tao). Logos show each person’s main organisation at the time of the episode, to help with orientation; they don’t mean the organisation endorses anything here.</p>
+    <p>Limits: people are forecasting different milestones (AGI, automating AI research, superintelligence, household robots), so the medians are not directly comparable. A statement that used none of the timeline words could have been missed. Rows marked second-hand are someone else’s report of a view, not the person’s own words. Two second-hand estimates in the source material (an unnamed frontier-lab researcher and an unnamed group of “AI skeptics”) are left out because they can’t be traced to a named person’s own words.</p>
+    <p>Link to one person’s estimate with <code>?person=</code> and their name, for example <a href="?person=andrej-karpathy">?person=andrej-karpathy</a>. Add <code>?view=cdf</code> or <code>?view=pdf</code> for the aggregate views, and <code>?sort=median</code> to sort by median.</p>`;
+  readUrl();
   render();
-}).catch(() => {
+  if (FOCUS) document.getElementById(FOCUS)?.scrollIntoView({ block: 'center' });
+}).catch(err => {
+  console.error(err);
   document.getElementById('chart').innerHTML = '<p style="padding:16px">Could not load the data.</p>';
 });
 </script>
 <style>
-  .plotcell { position: relative; height: 44px; }
+  .plotcell { position: relative; height: 64px; }
   .plotcell svg.plot { position: absolute; inset: 0; }
   .marks { position: absolute; inset: 0; }
   .mk { position: absolute; top: 50%; transform: translate(-50%, -50%); }
