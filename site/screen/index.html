@@ -181,6 +181,7 @@
     transition: opacity 0.15s;
   }
   .leg-item.hidden-item { opacity: 0.35; }
+  .leg-item.collapsed-item { opacity: 0.55; }
   .leg-item .toggle {
     transform: scale(1.3);
     margin-right: 2px;
@@ -335,6 +336,7 @@
   <div>
     <label><input type="checkbox" id="showRefs"> References</label>
     <label><input type="checkbox" id="showAvg" checked> Group average</label>
+    <button onclick="toggleHideAll()" id="hideAllBtn" class="export-btn">Hide all (H)</button>
     <button onclick="downloadCSV()" class="export-btn">Download CSV</button>
     <button onclick="downloadPNG()" class="export-btn">Download PNG</button>
     <button onclick="toggleQR()" class="export-btn">QR code (Q)</button>
@@ -420,6 +422,11 @@ function toYp(v, mx) { return PAD.top + ch - (v/mx) * ch; }
 // ===== STATE =====
 let currentTab = "cdf";
 let lastSubs = [];
+// "Hide all" is display-only: participant curves stop being drawn, but everyone still
+// counts towards the group average and the stats. New submissions arrive hidden too.
+// While it is on, a legend checkbox brings back (or hides again) that one curve.
+let hideAll = false;
+const revealed = new Set();
 
 // ===== CDF CONSTRUCTION =====
 function buildCDF(p10, p25, p50, p75, p90) {
@@ -608,7 +615,7 @@ function render(allSubs) {
   // Split into visible and hidden
   const visible = allSubs.filter(s => !isHidden(s.id));
 
-  const subCurves = visible.map((s, i) => {
+  const allCurves = visible.map((s, i) => {
     // Keep color stable by order in the filtered list
     return {
       id: s.id,
@@ -618,6 +625,8 @@ function render(allSubs) {
       data: s,
     };
   });
+  // Curves actually drawn; the average below still uses allCurves
+  const subCurves = hideAll ? allCurves.filter(sc => revealed.has(sc.id)) : allCurves;
 
   let avgCurve = null;
   if (visible.length > 0) {
@@ -625,7 +634,7 @@ function render(allSubs) {
     for (let i=0; i<=STEPS; i++) {
       const x = YEAR_MIN + (YEAR_MAX-YEAR_MIN) * (i/STEPS);
       let cs = 0, ps = 0;
-      for (const sc of subCurves) { cs += sc.pts[i].cdf; ps += sc.pts[i].pdf; }
+      for (const sc of allCurves) { cs += sc.pts[i].cdf; ps += sc.pts[i].pdf; }
       avg.push({ x, cdf: cs/visible.length, pdf: ps/visible.length });
     }
     avgCurve = avg;
@@ -758,7 +767,8 @@ function render(allSubs) {
   }
 
   // ===== Legend =====
-  renderLegend(allSubs, subCurves, showAvg && !!avgCurve);
+  renderLegend(allSubs, allCurves, showAvg && !!avgCurve);
+  document.getElementById('hideAllBtn').textContent = hideAll ? 'Show all (H)' : 'Hide all (H)';
 
   // ===== Summary stats (based on visible only) =====
   if (visible.length > 0) {
@@ -784,19 +794,22 @@ function render(allSubs) {
   document.getElementById('stamp').textContent = new Date().toLocaleTimeString();
 }
 
-function renderLegend(allSubs, subCurves, avgShown) {
+function renderLegend(allSubs, allCurves, avgShown) {
   const legend = document.getElementById('legend');
-  // Build a name → color map for visible
+  // Build a name → color map for everyone included in the average
   const colorById = {};
-  subCurves.forEach(sc => { colorById[sc.id] = sc.color; });
+  allCurves.forEach(sc => { colorById[sc.id] = sc.color; });
 
   let lh = "";
   for (const s of allSubs) {
     const hidden = isHidden(s.id);
+    // Included in the average, but its curve is switched off by Hide all
+    const collapsed = !hidden && hideAll && !revealed.has(s.id);
     const color = colorById[s.id] || "#ccc";
+    const cls = hidden ? 'hidden-item' : (collapsed ? 'collapsed-item' : '');
     lh += `
-      <label class="leg-item ${hidden ? 'hidden-item' : ''}" data-id="${escapeHtml(s.id)}">
-        <input type="checkbox" class="toggle" ${hidden ? '' : 'checked'} data-id="${escapeHtml(s.id)}">
+      <label class="leg-item ${cls}" data-id="${escapeHtml(s.id)}">
+        <input type="checkbox" class="toggle" ${hidden || collapsed ? '' : 'checked'} data-id="${escapeHtml(s.id)}">
         <span class="leg-swatch" style="background:${hidden ? '#ccc' : color}"></span>
         ${escapeHtml(s.name)} <span class="leg-median">p50 ${s.p50}</span>
       </label>`;
@@ -813,7 +826,14 @@ function renderLegend(allSubs, subCurves, avgShown) {
   legend.querySelectorAll('input.toggle').forEach(inp => {
     inp.addEventListener('change', (e) => {
       const id = e.target.dataset.id;
-      setHidden(id, !e.target.checked);
+      if (hideAll) {
+        // Under Hide all the box shows or hides just this curve; it stays in the average.
+        // Ticking a box for an excluded (greyed) response also brings it back into the average.
+        if (e.target.checked) { setHidden(id, false); revealed.add(id); }
+        else revealed.delete(id);
+      } else {
+        setHidden(id, !e.target.checked);
+      }
       render(lastSubs);
     });
   });
@@ -959,8 +979,16 @@ function toggleQR(on) {
   const el = document.getElementById('qr');
   el.classList.toggle('on', on === undefined ? !el.classList.contains('on') : on);
 }
+// ===== HIDE ALL =====
+function toggleHideAll() {
+  hideAll = !hideAll;
+  revealed.clear();
+  render(lastSubs);
+}
 document.addEventListener('keydown', (e) => {
-  if ((e.key === 'q' || e.key === 'Q') && !e.metaKey && !e.ctrlKey && !e.altKey) toggleQR();
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'q' || e.key === 'Q') toggleQR();
+  else if (e.key === 'h' || e.key === 'H') toggleHideAll();
 });
 document.getElementById('qrUrl').textContent = PUBLIC_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
 if (SINCE_KEY !== null) {
