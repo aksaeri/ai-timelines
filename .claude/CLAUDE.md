@@ -15,7 +15,8 @@ Everything public lives under `site/`, served at https://labs.aksaeri.com/ai/tim
 - `site/index.html` — landing page linking the three parts
 - `site/form/index.html` — phone elicitation page (`/ai/timelines/form/`)
 - `site/screen/index.html` — shared-screen projector view (`/ai/timelines/screen/`)
-- `site/experts/` — Dwarkesh Podcast expert timelines (`/ai/timelines/experts/`); `data.json` is generated, see Commands
+- `site/experts/` — Dwarkesh Podcast expert timelines (`/ai/timelines/experts/`); `data.json` (page data) and `dataset.json` (public, documented download, no internal fields) are generated, see Commands
+- `site/llms.txt` — machine-readable guide to the three pages and the dataset
 - `site/config.js` + `site/qr.svg` — shared by form and screen (both load `../config.js`); gitignored
 - `redirects/` — stubs that send the old `other/tedai-elicit` and `other/dwarkesh-timelines` URLs to the new ones
 - `exports/` (gitignored) — private working data: the Dwarkesh SQLite DB, transcripts-derived claims, private tailnet page

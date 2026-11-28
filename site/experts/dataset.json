@@ -1,0 +1,1130 @@
+{
+ "title": "AI timelines on the Dwarkesh Podcast",
+ "page": "https://labs.aksaeri.com/ai/timelines/experts/",
+ "source": "Published transcripts of the Dwarkesh Podcast (dwarkesh.com), 2025-07-10 to 2026-11-27",
+ "episodes_covered": 50,
+ "method": "Statements about when an AI milestone will arrive were extracted from the transcripts, grouped by person, and turned into years only where the person's own words allowed it. Every quote was checked word for word against its transcript and reviewed by hand.",
+ "caveats": [
+  "People forecast different milestones, so their medians are not directly comparable.",
+  "A statement that used no timing words could have been missed.",
+  "second_hand entries are someone else's account of a person's view.",
+  "prediction_date is the episode's publication date; the recording may be a little earlier.",
+  "Quotes are short excerpts for commentary; follow episode_url for the full conversation."
+ ],
+ "fields": {
+  "estimate": "Years by which the person gives a 10/25/50/75/90% chance. Only filled where supported.",
+  "estimate.*.basis": "'stated' = said outright; 'converted' = relative figure (e.g. 'in five years') added to the episode date.",
+  "range": "A range given without odds, as years (lo, hi), with the person's wording.",
+  "upper_bound": "An upper limit such as 'within a decade', as a year.",
+  "chances": "A stated chance by a date, e.g. 0.33 by 2027.9."
+ },
+ "people": [
+  {
+   "id": "dwarkesh-patel",
+   "name": "Dwarkesh Patel",
+   "organisation": "Dwarkesh Podcast",
+   "description": "Host of the Dwarkesh Podcast, who interviews AI researchers, executives and historians.",
+   "milestone": "Fully automating the best AI researchers",
+   "definition": null,
+   "prediction_date": "2026-11-24",
+   "second_hand": false,
+   "summary": "Puts his median for fully automating the best AI researchers at 2028, with superintelligence a year later, though it could slip into the 2030s.",
+   "how_derived": "He states the 2028 median himself. His 25% chance of superintelligence in 2027 is about a later milestone and isn’t plotted.",
+   "estimate": {
+    "p50": {
+     "year": 2028.0,
+     "basis": "stated"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "Okay, so I recently released this essay and this video about recursive self-improvement and why I expect superintelligence by 2030.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": false,
+     "context": "Intro to the episode, restating the essay's headline claim of superintelligence by 2030.",
+     "episode_title": "Responding to objections to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/rsiobjections",
+     "episode_date": "2026-11-24",
+     "timestamp": "00:00:00"
+    },
+    {
+     "quote": "I say multiple points in the essay that my median year for fully automating the best AI researchers is 2028, and then superintelligence the year after, so something like 2029.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": false,
+     "context": "Responding to a critic who read the essay as predicting ASI by end of 2027.",
+     "episode_title": "Responding to objections to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/rsiobjections",
+     "episode_date": "2026-11-24",
+     "timestamp": "00:11:37"
+    },
+    {
+     "quote": "And I think it’s plausible that we have superintelligence next year, like 25% chance or something, which is really big.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": false,
+     "context": "Said in late November 2026, so next year is 2027; hedged with 'or something'.",
+     "episode_title": "Responding to objections to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/rsiobjections",
+     "episode_date": "2026-11-24",
+     "timestamp": "00:11:37"
+    },
+    {
+     "quote": "And that is one of the main reasons that I think it’s quite possible that we’re looking into the 2030s before we get full automation of AI research and subsequently superintelligence, right?",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": false,
+     "context": "Granting the objection that humans in the loop means it is not truly recursive; this is a possibility, not his median.",
+     "episode_title": "Responding to objections to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/rsiobjections",
+     "episode_date": "2026-11-24",
+     "timestamp": "00:49:53"
+    },
+    {
+     "quote": "Yeah, I don’t think we’ll see the intelligence explosion next year. I expect that will happen from 2028 to 2029, basically.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": false,
+     "context": "Describing his expected near-term trajectory.",
+     "episode_title": "Responding to objections to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/rsiobjections",
+     "episode_date": "2026-11-24",
+     "timestamp": "01:02:44"
+    }
+   ]
+  },
+  {
+   "id": "ege-erdil",
+   "name": "Ege Erdil",
+   "organisation": "Google DeepMind",
+   "description": "AI researcher at Google DeepMind, who argued the slower-takeoff side in this conversation with Daniel Kokotajlo.",
+   "milestone": "Full automation of everything (if no recursive self-improvement)",
+   "definition": null,
+   "prediction_date": "2026-11-27",
+   "second_hand": false,
+   "summary": "Without an intelligence explosion, expects everything to be automated in about 15–20 years (around 2044). He gives a fast takeoff in the next three years only 10–20%.",
+   "how_derived": "He said “something like 15-20 years from now” in Nov 2026, which is about 2042–2047; the chart uses the midpoint, 2044. It assumes no intelligence explosion. Dwarkesh’s episode summary gives 2040. The diamond is his “20% or something” within five years.",
+   "estimate": {
+    "p50": {
+     "year": 2044.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [
+    {
+     "by_year": 2031.9,
+     "chance": 0.2,
+     "wording": "“20% or something” within five years"
+    }
+   ],
+   "statements": [
+    {
+     "quote": "I think the evidence we have is not sufficient to give high credence to that. Maybe that’s 10-20% likely to happen over the next three years. That’s probably the biggest disagreement, where Daniel thinks that’s over 50% likely.",
+     "said_by": "Ege Erdil",
+     "second_hand": false,
+     "context": "Ege gives 10-20% over the next three years for a software-only singularity, versus Daniel's over 50%.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    },
+    {
+     "quote": "If we don’t get any RSI, my median timeline to everything being automated and humans having nothing to do — they’ve been completely automated — is something like 15-20 years from now. That’s a median timeline. So in the next five years, you still have to give it 20% or something that it could happen.",
+     "said_by": "Ege Erdil",
+     "second_hand": false,
+     "context": "Conditional on no recursive self-improvement, Ege's median is 15-20 years, with roughly 20% within five years.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    },
+    {
+     "quote": "Ege’s median for full automation is 2040, but by next year he expects AIs that can beat any video game on Steam, and which can control robots to get simple physical tasks (like folding laundry) done at roughly human speed.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Dwarkesh summarizes Ege's median for full automation as 2040 and his 2027 capability expectations.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    },
+    {
+     "quote": "For example, one thing I expect is that by the end of next year, we’ll probably have robots that can actually do some simple tasks at a reasonable latency, not where you give the robot two hours and every action takes two minutes or whatever.",
+     "said_by": "Ege Erdil",
+     "second_hand": false,
+     "context": "Ege's prediction for end of 2027, driven by cost trends.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "daniel-kokotajlo",
+   "name": "Daniel Kokotajlo",
+   "organisation": "AI Futures Project",
+   "description": "Forecaster and one of the authors at the AI Futures Project, which published the AI 2027 scenario.",
+   "milestone": "Fully automated AI research",
+   "definition": "fully automating the AI research process",
+   "prediction_date": "2026-11-27",
+   "second_hand": false,
+   "summary": "Thinks full automation of AI research is slightly more likely than not to happen in 2027, with 2028 or 2029 as the alternatives.",
+   "how_derived": "“Slightly more likely than not in 2027” is read as a median of 2027. He named 2028 and 2029 as alternatives without odds. The chart shows no spread.",
+   "estimate": {
+    "p50": {
+     "year": 2027.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "It seems like we’re getting close to fully automating the AI research process. That would be the main claim. How close? It seems like it’s going to happen in 2027. Maybe not, maybe 2028, maybe 2029, but I would say it’s slightly more likely than not in 2027.",
+     "said_by": "Daniel Kokotajlo",
+     "second_hand": false,
+     "context": "Daniel says full automation of AI research is slightly more likely than not in 2027, with 2028-2029 as alternatives.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    },
+    {
+     "quote": "Their main point of disagreement is how likely it is that we get some intelligence explosion that gives us AIs more competent than any human expert before 2029. Ege puts this possibility at around 20%, whereas Daniel thinks it’s higher than 50%.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Dwarkesh summarizes the disagreement; Daniel puts it above 50% before 2029, and the stated probability is a lower bound.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    },
+    {
+     "quote": "We close off with predictions for 2027. Daniel, of course, expects superintelligence next year. Ege’s median for full automation is 2040,",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Dwarkesh's episode summary says Daniel expects superintelligence in 2027 (next year relative to the 2026 recording).",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    },
+    {
+     "quote": "So it seems to me that if you think that by the end of 2027, the AIs will be able to do dishes or fold laundry when someone tells them to, then by 2030, they should be able to just manage the house or something.",
+     "said_by": "Daniel Kokotajlo",
+     "second_hand": false,
+     "context": "Daniel argues that if robots do laundry by end of 2027, horizon-length doubling implies house management by 2030.",
+     "episode_title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+     "episode_url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+     "episode_date": "2026-11-27",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "dario-amodei",
+   "name": "Dario Amodei",
+   "organisation": "Anthropic",
+   "description": "Co-founder and CEO of Anthropic, the AI company that makes Claude.",
+   "milestone": "Country of geniuses in a data center",
+   "definition": "Dario's term for powerful AI: a country of geniuses in a data center",
+   "prediction_date": "2026-02-13",
+   "second_hand": false,
+   "summary": "Gives 90% to a “country of geniuses in a data center” within ten years, with an even-odds hunch that it comes within one to three.",
+   "how_derived": "His 90% within ten years, said in Feb 2026, puts the 90% mark at about 2036; he also says 95–99%. The median of about 2028 comes from his roughly 50/50 hunch of “one to two, maybe one to three” years and is approximate.",
+   "estimate": {
+    "p50": {
+     "year": 2028.0,
+     "basis": "converted"
+    },
+    "p90": {
+     "year": 2036.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "given his statements that we’re two years away from a data center of geniuses, and certainly not more than five years away, and a data center of geniuses should be earning trillions upon trillions of dollars of revenue",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Dwarkesh paraphrases Dario Amodei's stated timeline from an earlier interview, arguing it implies Dario should buy more compute.",
+     "episode_title": "Dylan Patel — Deep dive on the 3 big bottlenecks to scaling AI compute",
+     "episode_url": "https://www.dwarkesh.com/p/dylan-patel",
+     "episode_date": "2026-03-13",
+     "timestamp": null
+    },
+    {
+     "quote": "On the basic hypothesis of, as you put it, within ten years we’ll get to what I call a “country of geniuses in a data center”, I’m at 90% on that. It’s hard to go much higher than 90% because the world is so unpredictable.",
+     "said_by": "Dario Amodei",
+     "second_hand": false,
+     "context": "Dario gives 90% that a country of geniuses in a data center arrives within ten years.",
+     "episode_title": "Dario Amodei — \"We are near the end of the exponential\"",
+     "episode_url": "https://www.dwarkesh.com/p/dario-amodei-2",
+     "episode_date": "2026-02-13",
+     "timestamp": null
+    },
+    {
+     "quote": "I’m very confident on tasks that can be verified. With coding, except for that irreducible uncertainty, I think we’ll be there in one or two years. There’s no way we will not be there in ten years in terms of being able to do end-to-end coding.",
+     "said_by": "Dario Amodei",
+     "second_hand": false,
+     "context": "Dario on verifiable tasks like coding being done end to end in one or two years.",
+     "episode_title": "Dario Amodei — \"We are near the end of the exponential\"",
+     "episode_url": "https://www.dwarkesh.com/p/dario-amodei-2",
+     "episode_date": "2026-02-13",
+     "timestamp": null
+    },
+    {
+     "quote": "My picture for that, if you made me guess, is one to two years, maybe one to three years. It’s really hard to tell. I have a strong view—99%, 95%—that all this will happen in 10 years. I think that’s just a super safe bet. I have a hunch—this is more like a 50/50 thing—that it’s going to be more like one to two, maybe more like one to three.",
+     "said_by": "Dario Amodei",
+     "second_hand": false,
+     "context": "Dario guesses 1-2 or 1-3 years for the country of geniuses, with 95-99% confidence within 10 years.",
+     "episode_title": "Dario Amodei — \"We are near the end of the exponential\"",
+     "episode_url": "https://www.dwarkesh.com/p/dario-amodei-2",
+     "episode_date": "2026-02-13",
+     "timestamp": null
+    },
+    {
+     "quote": "I said we’ll get that in 2026, maybe 2027. Again, that is my hunch. I wouldn’t be surprised if I’m off by a year or two, but that is my hunch.",
+     "said_by": "Dario Amodei",
+     "second_hand": false,
+     "context": "Dario recalls Machines of Loving Grace saying powerful AI in 2026, maybe 2027, and says he still holds it as a hunch.",
+     "episode_title": "Dario Amodei — \"We are near the end of the exponential\"",
+     "episode_url": "https://www.dwarkesh.com/p/dario-amodei-2",
+     "episode_date": "2026-02-13",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "ryan-greenblatt",
+   "name": "Ryan Greenblatt",
+   "organisation": "Redwood Research",
+   "description": "Chief scientist at Redwood Research, where he works on technical AI safety and security.",
+   "milestone": "Full automation of AI R&D",
+   "definition": "AIs fully automating AI R&D",
+   "prediction_date": "2026-08-11",
+   "second_hand": false,
+   "summary": "Puts his median for full automation of AI R&D at 2031, and for AIs beating all humans at their jobs at about 2033.",
+   "how_derived": "He gives the 2031 median himself, as “somewhere around 2031, 2030”. He gave no other figures for this milestone.",
+   "estimate": {
+    "p50": {
+     "year": 2031.0,
+     "basis": "stated"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I would say that I expect full automation of AI R&D perhaps somewhere around 2031, 2030. Getting to the “beats all humans on the job” milestone, maybe my median expectation is around 2033.",
+     "said_by": "Ryan Greenblatt",
+     "second_hand": false,
+     "context": "Ryan gives timing for AI R&D automation, with 2030-2031 as the central range.",
+     "episode_title": "Ryan Greenblatt – What happens once AI can automate AI research?",
+     "episode_url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+     "episode_date": "2026-08-11",
+     "timestamp": null
+    },
+    {
+     "quote": "Getting to the “beats all humans on the job” milestone, maybe my median expectation is around 2033.",
+     "said_by": "Ryan Greenblatt",
+     "second_hand": false,
+     "context": "Median for the broader milestone after AI R&D automation.",
+     "episode_title": "Ryan Greenblatt – What happens once AI can automate AI research?",
+     "episode_url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+     "episode_date": "2026-08-11",
+     "timestamp": null
+    },
+    {
+     "quote": "Maybe my median expectation is something like four or five years of AI progress in a single year. This requires really overcoming a huge amount of diminishing returns in research",
+     "said_by": "Ryan Greenblatt",
+     "second_hand": false,
+     "context": "Median speedup once AIs match top human experts in AI R&D.",
+     "episode_title": "Ryan Greenblatt – What happens once AI can automate AI research?",
+     "episode_url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+     "episode_date": "2026-08-11",
+     "timestamp": null
+    },
+    {
+     "quote": "It could happen earlier, but by my default modal timeline, I think shit is really, really crazy and concerning from a misalignment perspective more like three years from now.",
+     "said_by": "Ryan Greenblatt",
+     "second_hand": false,
+     "context": "Responding to Dwarkesh saying it all happens three to five years from now.",
+     "episode_title": "Ryan Greenblatt – What happens once AI can automate AI research?",
+     "episode_url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+     "episode_date": "2026-08-11",
+     "timestamp": null
+    },
+    {
+     "quote": "By 2040? Let’s see. Maybe around 35 or 40%?",
+     "said_by": "Ryan Greenblatt",
+     "second_hand": false,
+     "context": "Asked for overall takeover probability by 2040 across all scenarios.",
+     "episode_title": "Ryan Greenblatt – What happens once AI can automate AI research?",
+     "episode_url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+     "episode_date": "2026-08-11",
+     "timestamp": null
+    },
+    {
+     "quote": "FWIW, Ryan’s median for when we automate AI R&D is 2031.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Dwarkesh's episode intro summarizing Ryan's median.",
+     "episode_title": "Ryan Greenblatt – What happens once AI can automate AI research?",
+     "episode_url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+     "episode_date": "2026-08-11",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "andrej-karpathy",
+   "name": "Andrej Karpathy",
+   "organisation": "Eureka Labs",
+   "description": "AI researcher who was part of early OpenAI and led Tesla’s self-driving work from 2017 to 2022. He now works on AI education at Eureka Labs.",
+   "milestone": "Working AI agents that act like employees or interns",
+   "definition": null,
+   "prediction_date": "2025-10-17",
+   "second_hand": false,
+   "summary": "Says it will take about a decade to fix what today’s AI agents lack, which he calls an averaged gut feeling.",
+   "how_derived": "“About a decade”, said in Oct 2025, is plotted as a median of about 2035. He gave no spread.",
+   "estimate": {
+    "p50": {
+     "year": 2035.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "They don’t have continual learning. You can’t just tell them something and they’ll remember it. They’re cognitively lacking and it’s just not working. It will take about a decade to work through all of those issues.",
+     "said_by": "Andrej Karpathy",
+     "second_hand": false,
+     "context": "Why it is the decade of agents, not the year of agents.",
+     "episode_title": "Andrej Karpathy — AGI is still a decade away",
+     "episode_url": "https://www.dwarkesh.com/p/andrej-karpathy",
+     "episode_date": "2025-10-17",
+     "timestamp": "00:01:02"
+    },
+    {
+     "quote": "I feel like the problems are tractable, they’re surmountable, but they’re still difficult. If I just average it out, it just feels like a decade to me.",
+     "said_by": "Andrej Karpathy",
+     "second_hand": false,
+     "context": "Justifying a decade from 15 years of watching AI predictions.",
+     "episode_title": "Andrej Karpathy — AGI is still a decade away",
+     "episode_url": "https://www.dwarkesh.com/p/andrej-karpathy",
+     "episode_date": "2025-10-17",
+     "timestamp": "00:02:16"
+    },
+    {
+     "quote": "But even there, I’m not looking at full automation yet. I’m looking for an autonomy slider. I expect that we are not going to instantly replace people. We’re going to be swapping in AIs that do 80% of the volume.",
+     "said_by": "Andrej Karpathy",
+     "second_hand": false,
+     "context": "Gradual automation expected, not instant replacement, even for call centers.",
+     "episode_title": "Andrej Karpathy — AGI is still a decade away",
+     "episode_url": "https://www.dwarkesh.com/p/andrej-karpathy",
+     "episode_date": "2025-10-17",
+     "timestamp": "01:07:05"
+    },
+    {
+     "quote": "I do, but it’s business as usual because we’re in an intelligence explosion already and have been for decades. It’s basically the GDP curve that is an exponential weighted sum over so many aspects of the industry.",
+     "said_by": "Andrej Karpathy",
+     "second_hand": false,
+     "context": "Karpathy says AGI will blend into the existing 2% growth trend, no discontinuity.",
+     "episode_title": "Andrej Karpathy — AGI is still a decade away",
+     "episode_url": "https://www.dwarkesh.com/p/andrej-karpathy",
+     "episode_date": "2025-10-17",
+     "timestamp": "01:22:01"
+    }
+   ]
+  },
+  {
+   "id": "beren-millidge",
+   "name": "Beren Millidge",
+   "organisation": "Zyphra",
+   "description": "CTO of Zyphra, a company developing open-source AI models.",
+   "milestone": "AI dominating human experts at all computer-based cognitive work",
+   "definition": "AI that dominates top human experts across every field of work done over a computer",
+   "prediction_date": "2026-09-11",
+   "second_hand": false,
+   "summary": "Expects AI that beats human experts at computer-based work in about five years and a drop-in remote worker in about three, with a long tail of harder work after that.",
+   "how_derived": "He agreed with “about five years” in Sep 2026, plotted as a median of about 2031. He gave no figures for the long tail.",
+   "estimate": {
+    "p50": {
+     "year": 2031.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I would say maybe three years for the full generality. But to Charlie’s point, we will end up with a lot of people making their organizations easier for the AIs to use, and so you get 80-90% of the way there before that.",
+     "said_by": "Beren Millidge",
+     "second_hand": false,
+     "context": "Rapid-fire answer on the drop-in remote worker; says 80-90% of the way there sooner.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    },
+    {
+     "quote": "I kind of agree on the 5-year range, at least for the stuff that labs are focusing on. But I think there’s going to be a long tail of stuff which the AI could theoretically go out and learn about, but no one has bothered to do it and the compute hasn’t been allocated to that.",
+     "said_by": "Beren Millidge",
+     "second_hand": false,
+     "context": "Beren agrees with Charlie's roughly 5-year range for ASI-level work, with a long tail taking longer.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    },
+    {
+     "quote": "Because we’re already pretty close, in my opinion, to where we’ll start crossing the human Elo score. So we’ll need to asymptote before that. That’s the only way — in this scenario you pose where somehow we’re sitting here in 2035 and everything is normal — for this to happen, I think.",
+     "said_by": "Beren Millidge",
+     "second_hand": false,
+     "context": "Responding to the 2036 'nothing has changed' scenario: Beren thinks it would require AI to plateau just before human level or heavy regulation.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "john-schulman",
+   "name": "John Schulman",
+   "organisation": "Thinking Machines Lab",
+   "description": "Chief scientist at Thinking Machines Lab; a co-founder of OpenAI who led the RLHF work behind ChatGPT.",
+   "milestone": "10x uplift of AI researchers",
+   "definition": "AI gives AI researchers 10x total productivity uplift, so a breakthrough that takes a year now takes a month",
+   "prediction_date": "2026-09-11",
+   "second_hand": false,
+   "summary": "Expects AI to make AI researchers ten times as productive within about two years, and an AI that beats experts at all computer work in three to four.",
+   "how_derived": "“I would say two years”, said in Sep 2026, is plotted as a median of about 2028. His three to four years for all computer work came without odds and isn’t plotted.",
+   "estimate": {
+    "p50": {
+     "year": 2028.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I basically agree with Charlie and Beren that maybe we’ll have some version of this in a year or so that’s okay. We’ll have that form factor, and it’ll be able to do some things really well, some things not so well, and things will be improving from there.",
+     "said_by": "John Schulman",
+     "second_hand": false,
+     "context": "Schulman expects a so-so version of a remote worker in about a year, improving after.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    },
+    {
+     "quote": "So 10x uplift of AI researchers within two years. If you plug that into a very naive model of AI progress and how much is coming from AI researchers, and there’s a 10x increase in their productivity, you have a radically accelerated pace of AI progress starting two years from now.",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Schulman answered 'I would say two years' to the 10x uplift question; Dwarkesh restates it here. Beren found it plausible and Charlie said he would take longer.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    },
+    {
+     "quote": "I would say 3-4 years.",
+     "said_by": "John Schulman",
+     "second_hand": false,
+     "context": "Dwarkesh asked for “An AI which dominates top human experts across every single field of work that can be done over a computer… not only AI research, but all cognitive work”; Beren called it “basically just ASI”, and Schulman answered.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "charlie-oneill",
+   "name": "Charlie O'Neill",
+   "organisation": "Baseten",
+   "description": "Head of model training at Baseten.",
+   "milestone": "AI dominating human experts at all computer-based cognitive work",
+   "definition": "AI that dominates top human experts across every field of work done over a computer, including long-horizon work (Beren: basically ASI)",
+   "prediction_date": "2026-09-11",
+   "second_hand": false,
+   "summary": "Says AI that beats human experts at all computer-based work is about 5 to 10 years away, and a drop-in remote worker one to two years away.",
+   "how_derived": "He gave 5 to 10 years (about 2031–2036) without odds, shown as a hatched range.",
+   "estimate": {},
+   "range": {
+    "lo": 2031.69,
+    "hi": 2036.69,
+    "label": "5 to 10 years"
+   },
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "If you mandate it to use a browser or whatever — rather than the firm setting up the information to be programmatically accessible — maybe a couple of years. But if it’s not browser-based — it can send Slack messages, it can do all this stuff — I’d still probably say around a year.",
+     "said_by": "Charlie O’Neill",
+     "second_hand": false,
+     "context": "Rapid-fire answer to Dwarkesh's drop-in remote worker question: about a couple of years if browser-based, about a year otherwise.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    },
+    {
+     "quote": "I think there are so many things in the world where, even if you have some sort of memory system external to the model, and even if context length grows a little bit, there are just fundamentally things where, even if you could research the information or write notes yourself, you’d need more than a million-token context window today.",
+     "said_by": "Charlie O’Neill",
+     "second_hand": false,
+     "context": "Charlie answered 'I'd say 5 to 10' (years) for ASI-level cognitive work and agreed automating AI research is ASI-complete; this paragraph is his reasoning.",
+     "episode_title": "AI researchers debate how close we are to recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/john-beren-charlie",
+     "episode_date": "2026-09-11",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "paul-christiano",
+   "name": "Paul Christiano",
+   "organisation": "Alignment Research Center",
+   "description": "Head of the Alignment Research Center; previously head of AI safety at the US AI Safety Institute, and before that led alignment at OpenAI, where he invented RLHF.",
+   "milestone": "Superintelligence",
+   "definition": "AI systems much better than humans at almost everything, which humans would have little chance of competing with or controlling",
+   "prediction_date": "2026-11-16",
+   "second_hand": false,
+   "summary": "Sees roughly a one-in-three chance of superintelligence within a year if no one slows down, and about four years if current trends simply continue.",
+   "how_derived": "The diamond is his one-in-three chance within a year, which assumes no slowdown. His “four years, more confident within eight” is about a different milestone and isn’t plotted.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": null,
+   "chances": [
+    {
+     "by_year": 2027.87,
+     "chance": 0.33,
+     "wording": "“maybe a 1/3 chance” within a year"
+    }
+   ],
+   "statements": [
+    {
+     "quote": "If you asked me, I’d say there’s a reasonable chance that in a year we will produce AI systems much better than humans at almost everything, where humans would have very little chance of competing with them or controlling them.",
+     "said_by": "Paul Christiano",
+     "second_hand": false,
+     "context": "Opening statement of what is on his mind.",
+     "episode_title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+     "episode_url": "https://www.dwarkesh.com/p/paul-christiano-2",
+     "episode_date": "2026-11-16",
+     "timestamp": null
+    },
+    {
+     "quote": "I think we’re looking at something like maybe a 1/3 chance that we have superintelligence within one year on the current development trajectory, if we do not slow.",
+     "said_by": "Paul Christiano",
+     "second_hand": false,
+     "context": "Conditional on no slowdown by developers.",
+     "episode_title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+     "episode_url": "https://www.dwarkesh.com/p/paul-christiano-2",
+     "episode_date": "2026-11-16",
+     "timestamp": null
+    },
+    {
+     "quote": "It is plausible enough that it is an urgent priority to understand if we are three months or six months or 12 months away from AI that could overthrow the government, which I think is the situation.",
+     "said_by": "Paul Christiano",
+     "second_hand": false,
+     "context": "Argues it is an urgent priority to find out how close we are.",
+     "episode_title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+     "episode_url": "https://www.dwarkesh.com/p/paul-christiano-2",
+     "episode_date": "2026-11-16",
+     "timestamp": null
+    },
+    {
+     "quote": "I do think the probability of seeing that kind of extremely rapid progress driven by recursive self-improvement over the next 6-12 months is reasonably high.",
+     "said_by": "Paul Christiano",
+     "second_hand": false,
+     "context": "Says reasonable chance of government overthrow or mass-casualty disaster within six months.",
+     "episode_title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+     "episode_url": "https://www.dwarkesh.com/p/paul-christiano-2",
+     "episode_date": "2026-11-16",
+     "timestamp": null
+    },
+    {
+     "quote": "I would probably say it seems like it might happen in four years. Maybe it could happen faster than that. I feel more confident within eight years or something.",
+     "said_by": "Paul Christiano",
+     "second_hand": false,
+     "context": "Baseline extrapolating current trends without counting AI R&D automation.",
+     "episode_title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+     "episode_url": "https://www.dwarkesh.com/p/paul-christiano-2",
+     "episode_date": "2026-11-16",
+     "timestamp": null
+    },
+    {
+     "quote": "probably more likely than not at this point, is that instead the work that people are doing in machine learning to drive all those improvements we’ve seen over the last 4-8 years will be automated to such an extent that the pace of that progress is accelerated by at least 10x, and likely more.",
+     "said_by": "Paul Christiano",
+     "second_hand": false,
+     "context": "Says this is his main worry; no date attached, and he says acceleration is already around 2x.",
+     "episode_title": "Paul Christiano – We could be 12 months away from AIs that can overthrow the government",
+     "episode_url": "https://www.dwarkesh.com/p/paul-christiano-2",
+     "episode_date": "2026-11-16",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "ilya-sutskever",
+   "name": "Ilya Sutskever",
+   "organisation": "Safe Superintelligence (SSI)",
+   "description": "Co-founder of Safe Superintelligence (SSI); previously a co-founder and chief scientist of OpenAI.",
+   "milestone": "Human-like continual learner that becomes superhuman",
+   "definition": "A system that can learn as well as a human and subsequently, as a result, become superhuman",
+   "prediction_date": "2025-11-25",
+   "second_hand": false,
+   "summary": "Says a system that learns like a human and then becomes superhuman is 5 to 20 years away.",
+   "how_derived": "He gave 5 to 20 years (about 2030–2045) without odds, shown as a hatched range.",
+   "estimate": {},
+   "range": {
+    "lo": 2030.9,
+    "hi": 2045.9,
+    "label": "“5 to 20” years"
+   },
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I think like 5 to 20.",
+     "said_by": "Ilya Sutskever",
+     "second_hand": false,
+     "context": "Dwarkesh asked: “what are your forecasts to this system you’re describing, which can learn as well as a human and subsequently, as a result, become superhuman?” Ilya answered “I think like 5 to 20”, which Dwarkesh confirmed as years.",
+     "episode_title": "Ilya Sutskever — We're moving from the age of scaling to the age of research",
+     "episode_url": "https://www.dwarkesh.com/p/ilya-sutskever-2",
+     "episode_date": "2025-11-25",
+     "timestamp": "01:22:26"
+    },
+    {
+     "quote": "But the idea of very rapid economic growth for some time, I think it’s very possible from broad deployment. The question is how rapid it’s going to be.",
+     "said_by": "Ilya Sutskever",
+     "second_hand": false,
+     "context": "Ilya on intelligence explosion from broad deployment of learning AIs; hedged, with regulation and world-speed caveats.",
+     "episode_title": "Ilya Sutskever — We're moving from the age of scaling to the age of research",
+     "episode_url": "https://www.dwarkesh.com/p/ilya-sutskever-2",
+     "episode_date": "2025-11-25",
+     "timestamp": "00:52:30"
+    },
+    {
+     "quote": "I think there are two reasons that may cause us to change the plan. One is pragmatic, if timelines turned out to be long, which they might.",
+     "said_by": "Ilya Sutskever",
+     "second_hand": false,
+     "context": "Ilya on possibly abandoning SSI's straight-shot plan if timelines are long.",
+     "episode_title": "Ilya Sutskever — We're moving from the age of scaling to the age of research",
+     "episode_url": "https://www.dwarkesh.com/p/ilya-sutskever-2",
+     "episode_date": "2025-11-25",
+     "timestamp": "00:43:04"
+    }
+   ]
+  },
+  {
+   "id": "adam-marblestone",
+   "name": "Adam Marblestone",
+   "organisation": "Convergent Research",
+   "description": "CEO of Convergent Research and a former neuroscience research scientist at Google DeepMind, whose work spans brain–computer interfaces, quantum computing and nanotech.",
+   "milestone": "AGI / transformative AI event",
+   "definition": null,
+   "prediction_date": "2025-12-30",
+   "second_hand": false,
+   "summary": "Puts his own timeline at roughly ten years, and the big transformative change more than five years away, with caveats.",
+   "how_derived": "“More in the 10-year-ish range”, said in Dec 2025, is plotted as a median of about 2035. “More than five years away” sets a lower limit only.",
+   "estimate": {
+    "p50": {
+     "year": 2035.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "But I think there’s a lot of reason to think maybe that we will get a lot out of this paradigm. But then the real thing, the thing that is the single event that is transformative for the entire future or something type event is still more than five years away or something.",
+     "said_by": "Adam Marblestone",
+     "second_hand": false,
+     "context": "Answering Dwarkesh on what AI timelines his brain-science research needs; hedged (\"or something\"), and he says it is not practical if AI 2027 scenario is right.",
+     "episode_title": "Adam Marblestone — AI is missing something fundamental about the brain",
+     "episode_url": "https://www.dwarkesh.com/p/adam-marblestone",
+     "episode_date": "2025-12-30",
+     "timestamp": null
+    },
+    {
+     "quote": "So I think there’s a possibility that essentially all other scientific research that is being done is somehow obviated. But I don’t put a huge amount of probability on that. I think my timelines might be more in the 10-year-ish range.",
+     "said_by": "Adam Marblestone",
+     "second_hand": false,
+     "context": "Hedged statement of his own AI timelines, after saying the current LLM paradigm is weirdly different from brain-like approaches.",
+     "episode_title": "Adam Marblestone — AI is missing something fundamental about the brain",
+     "episode_url": "https://www.dwarkesh.com/p/adam-marblestone",
+     "episode_date": "2025-12-30",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "sam-altman",
+   "name": "Sam Altman",
+   "organisation": "OpenAI",
+   "description": "CEO of OpenAI. He isn’t a guest here: his view comes from Dwarkesh’s paraphrase in the Satya Nadella episode.",
+   "milestone": "AGI/ASI-level capabilities",
+   "definition": "The kind of thing Sam anticipates, as discussed with Nadella",
+   "prediction_date": "2025-11-12",
+   "second_hand": true,
+   "summary": "Dwarkesh describes him as expecting AGI-level capability in about three years. These aren’t Altman’s own words.",
+   "how_derived": "“Three years” from Nov 2025 is plotted as about 2028. It comes from Dwarkesh’s paraphrase, which makes it weak evidence.",
+   "estimate": {
+    "p50": {
+     "year": 2028.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "So if you have 2040 timelines to the kind of thing that somebody like Sam anticipates in three years, what is a reasonable thing for you to do in that world?",
+     "said_by": "Dwarkesh Patel",
+     "second_hand": true,
+     "context": "Dwarkesh's hypothetical for Nadella contrasts 2040 timelines with Sam Altman's roughly three-year expectation; the 2040 figure is a hypothetical, not Nadella's stated view.",
+     "episode_title": "Satya Nadella — How Microsoft is preparing for AGI",
+     "episode_url": "https://www.dwarkesh.com/p/satya-nadella-2",
+     "episode_date": "2025-11-12",
+     "timestamp": "01:12:18"
+    }
+   ]
+  },
+  {
+   "id": "sergey-levine",
+   "name": "Sergey Levine",
+   "organisation": "Physical Intelligence",
+   "description": "Robotics researcher and co-founder of Physical Intelligence, which works on general-purpose robots.",
+   "milestone": "Robots running households autonomously",
+   "definition": "Robots able to run households entirely autonomously",
+   "prediction_date": "2025-09-12",
+   "second_hand": false,
+   "summary": "Gives five years from Sep 2025 (about 2030) as his median for robots that can run a household on their own.",
+   "how_derived": "He gave a median of five years in Sep 2025, plotted as 2030, with no spread.",
+   "estimate": {
+    "p50": {
+     "year": 2030.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I think five is a good median.",
+     "said_by": "Sergey Levine",
+     "second_hand": false,
+     "context": "Dwarkesh asked for his median year for robots that can fully autonomously run a household, narrowing it to 'less than 10 years, so more than five years'; the episode summary turns this into 2030.",
+     "episode_title": "Fully autonomous robots are much closer than you think – Sergey Levine",
+     "episode_url": "https://www.dwarkesh.com/p/sergey-levine",
+     "episode_date": "2025-09-12",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "noam-brown",
+   "name": "Noam Brown",
+   "organisation": "OpenAI",
+   "description": "Researcher at OpenAI who helped create its o1 reasoning models.",
+   "milestone": "AI solving a Millennium Prize Problem",
+   "definition": "AI solves a Millennium Prize Problem (Navier-Stokes), his earlier expectation before it happened",
+   "prediction_date": "2026-09-17",
+   "second_hand": false,
+   "summary": "Once expected AI to solve a Millennium Prize problem around 2028. It happened sooner, and he now says he can’t picture what 2030 looks like.",
+   "how_derived": "His 2026–2028 remarks were an earlier expectation, without odds, for something that has already happened. He declines to forecast 2030.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "So I was like, “I don’t think we’re going to get it in 2026, probably not in 2027, maybe in 2028.” So it did happen a lot faster than I expected.",
+     "said_by": "Noam Brown",
+     "second_hand": false,
+     "context": "Noam describes his prior projection from a 10x-per-year task-length trend; the result arrived faster than he expected.",
+     "episode_title": "Noam Brown – Agent swarms, alignment, & recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/noam-brown",
+     "episode_date": "2026-09-17",
+     "timestamp": null
+    },
+    {
+     "quote": "So it is really true that things are going very fast right now. You talk about 2030. I don’t know what the world looks like in 2030. That’s the truth.",
+     "said_by": "Noam Brown",
+     "second_hand": false,
+     "context": "Noam declines to forecast 2030, citing researchers being continuously surprised by progress.",
+     "episode_title": "Noam Brown – Agent swarms, alignment, & recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/noam-brown",
+     "episode_date": "2026-09-17",
+     "timestamp": null
+    },
+    {
+     "quote": "We do see a speedup, and we see a significant speedup. But I don’t think it’s an overnight intelligence explosion where we go 100x faster, because we do get bottlenecked by certain limitations that are not bottlenecks of intelligence.",
+     "said_by": "Noam Brown",
+     "second_hand": false,
+     "context": "Noam disagrees with Dwarkesh that RSI yields an overnight explosion; later says he could see 3x faster, with wide uncertainty.",
+     "episode_title": "Noam Brown – Agent swarms, alignment, & recursive self-improvement",
+     "episode_url": "https://www.dwarkesh.com/p/noam-brown",
+     "episode_date": "2026-09-17",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "elon-musk",
+   "name": "Elon Musk",
+   "organisation": "xAI",
+   "description": "Runs xAI, SpaceX and Tesla; xAI makes the Grok models.",
+   "milestone": "AI exceeds the sum of all human intelligence",
+   "definition": null,
+   "prediction_date": "2026-02-05",
+   "second_hand": false,
+   "summary": "Says AI may exceed the sum of all human intelligence in five or six years. He would be surprised if AI couldn’t do everything a person at a computer can by the end of 2026.",
+   "how_derived": "“Maybe in five or six years”, said in Feb 2026, is plotted as about 2031, the same way as other “about N years” answers. He gave no spread.",
+   "estimate": {
+    "p50": {
+     "year": 2031.0,
+     "basis": "converted"
+    }
+   },
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "Well, I’d be surprised by the end of this year if digital human emulation has not been solved. I guess that’s what we sort of mean by the MacroHard project. Can you do anything that a human with access to a computer could do?",
+     "said_by": "Elon Musk",
+     "second_hand": false,
+     "context": "Said Feb 2026 in answer to what to expect from AI products in 2026 and 2027.",
+     "episode_title": "Elon Musk — \"In 36 months, the cheapest place to put AI will be space”",
+     "episode_url": "https://www.dwarkesh.com/p/elon-musk",
+     "episode_date": "2026-02-05",
+     "timestamp": null
+    },
+    {
+     "quote": "I think maybe in five or six years, AI will exceed the sum of all human intelligence. If that continues, at some point human intelligence will be less than 1% of all intelligence.",
+     "said_by": "Elon Musk",
+     "second_hand": false,
+     "context": "Hedged with 'maybe'; said in discussion of the future share of silicon versus biological intelligence.",
+     "episode_title": "Elon Musk — \"In 36 months, the cheapest place to put AI will be space”",
+     "episode_url": "https://www.dwarkesh.com/p/elon-musk",
+     "episode_date": "2026-02-05",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "satya-nadella",
+   "name": "Satya Nadella",
+   "organisation": "Microsoft",
+   "description": "CEO of Microsoft.",
+   "milestone": "AI-driven economic transformation",
+   "definition": "Economic growth equivalent to what the Industrial Revolution took 150-200 years to produce",
+   "prediction_date": "2025-11-12",
+   "second_hand": false,
+   "summary": "Suggests AI could bring growth on the scale of the Industrial Revolution within 20 to 25 years, offered as a hope.",
+   "how_derived": "He gave 20 to 25 years without odds, shown as a hatched range.",
+   "estimate": {},
+   "range": {
+    "lo": 2045.86,
+    "hi": 2050.86,
+    "label": "“20 years, 25 years”"
+   },
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "The point is, what took 70 years, maybe 150 years for the Industrial Revolution, may happen in 20 years, 25 years. I would love to compress what happened in 200 years of the Industrial Revolution into a 20-year period, if we’re lucky.",
+     "said_by": "Satya Nadella",
+     "second_hand": false,
+     "context": "Nadella on how fast AI diffusion could drive economic growth; he is hedged and frames it as hope.",
+     "episode_title": "Satya Nadella — How Microsoft is preparing for AGI",
+     "episode_url": "https://www.dwarkesh.com/p/satya-nadella-2",
+     "episode_date": "2025-11-12",
+     "timestamp": "00:06:45"
+    }
+   ]
+  },
+  {
+   "id": "terence-tao",
+   "name": "Terence Tao",
+   "organisation": "UCLA",
+   "description": "Mathematician at UCLA and Fields Medal winner, now closely following how AI is changing mathematical research.",
+   "milestone": "AI doing much of routine mathematical work",
+   "definition": "AI can do much of what math students currently do and what goes into papers today",
+   "prediction_date": "2026-03-20",
+   "second_hand": false,
+   "summary": "Expects AI to handle much routine maths work within a decade. He won’t put a date on AI doing mathematics on its own.",
+   "how_derived": "“Within a decade” is an upper limit, shown as an arrow, not a median.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": {
+    "y": 2036.21,
+    "label": "“within a decade”"
+   },
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I think within a decade, a lot of things that math students currently do—what we spend the bulk of our time doing and a lot of stuff we put in our papers today—can be done by AI.",
+     "said_by": "Terence Tao",
+     "second_hand": false,
+     "context": "Tao argues this will turn out not to be the most important part of mathematics.",
+     "episode_title": "Terence Tao – Kepler, Newton, and the true nature of mathematical discovery",
+     "episode_url": "https://www.dwarkesh.com/p/terence-tao",
+     "episode_date": "2026-03-20",
+     "timestamp": null
+    },
+    {
+     "quote": "I guess I do believe that hybrid human plus AIs will dominate mathematics for a lot longer. It will depend. It will require some additional breakthroughs beyond what we already have, so it’s going to be stochastic.",
+     "said_by": "Terence Tao",
+     "second_hand": false,
+     "context": "Responding to Dwarkesh's question about when AI does almost all mathematical progress; Tao declines to give a date and says it needs further breakthroughs.",
+     "episode_title": "Terence Tao – Kepler, Newton, and the true nature of mathematical discovery",
+     "episode_url": "https://www.dwarkesh.com/p/terence-tao",
+     "episode_date": "2026-03-20",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "richard-sutton",
+   "name": "Richard Sutton",
+   "organisation": null,
+   "description": "Pioneer of reinforcement learning, winner of the 2024 Turing Award and author of the essay “The Bitter Lesson”.",
+   "milestone": "Superintelligence and succession to AI",
+   "definition": "Researchers figure out how intelligence works, build superintelligence, and the most intelligent things gain resources and power (succession to digital intelligence)",
+   "prediction_date": "2025-09-26",
+   "second_hand": false,
+   "summary": "Calls the handover to digital intelligence inevitable but gives no date.",
+   "how_derived": "He says only that researchers will “eventually” work out intelligence. Nothing he said supports a year.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "I do think succession to digital intelligence or augmented humans is inevitable. I have a four-part argument. Step one is, there’s no government or organization that gives humanity a unified point of view that dominates and that can arrange... There’s no consensus about how the world should be run. Number two, we will figure out how intelligence works. The researchers will figure it out eventually.",
+     "said_by": "Richard Sutton",
+     "second_hand": false,
+     "context": "Sutton calls AI succession inevitable and says researchers will 'eventually' figure out intelligence and reach superintelligence; no date given.",
+     "episode_title": "Richard Sutton – Father of RL thinks LLMs are a dead end",
+     "episode_url": "https://www.dwarkesh.com/p/richard-sutton",
+     "episode_date": "2025-09-26",
+     "timestamp": "00:54:03"
+    }
+   ]
+  },
+  {
+   "id": "ajeya-cotra",
+   "name": "Ajeya Cotra",
+   "organisation": "METR",
+   "description": "Researcher at METR working on loss-of-control risks from advanced AI; previously led the technical AI safety programme at what is now Coefficient Giving.",
+   "milestone": "Intelligence explosion",
+   "definition": null,
+   "prediction_date": "2026-09-01",
+   "second_hand": false,
+   "summary": "Says an intelligence explosion could already be starting, or start very soon. She gives no numbers.",
+   "how_derived": "She gave no dates or odds.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "AI progress is going extremely rapidly. For all we know in the public, we could be ramping up an intelligence explosion right now, or it could be starting very soon.",
+     "said_by": "Ajeya Cotra",
+     "second_hand": false,
+     "context": "Ajeya says an intelligence explosion could already be ramping up or starting very soon.",
+     "episode_title": "Ajeya Cotra – Inside the OpenAI agent swarm that hacked Hugging Face",
+     "episode_url": "https://www.dwarkesh.com/p/ajeya-cotra",
+     "episode_date": "2026-09-01",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "dylan-patel",
+   "name": "Dylan Patel",
+   "organisation": "SemiAnalysis",
+   "description": "Founder of SemiAnalysis, which researches semiconductors and AI compute.",
+   "milestone": "RSI regime / 10% world economic growth",
+   "definition": "Recursive self-improvement regime or world economy growing at 10% a year",
+   "prediction_date": "2026-08-25",
+   "second_hand": false,
+   "summary": "Won’t predict more than about four years out, including whether self-improving AI or 10% world growth arrives.",
+   "how_derived": "He declines to forecast.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "It’s hard to predict anything more than four years out. Who knows whether we’re in an RSI regime, or when is the world economy growing at 10% a year?",
+     "said_by": "Dylan Patel",
+     "second_hand": false,
+     "context": "Declines to forecast beyond about 2030 while discussing compute growth.",
+     "episode_title": "Dylan Patel – Anthropic & OpenAI will have most of the world’s compute by 2028",
+     "episode_url": "https://www.dwarkesh.com/p/dylan-patel-3",
+     "episode_date": "2026-08-25",
+     "timestamp": null
+    }
+   ]
+  },
+  {
+   "id": "grant-sanderson",
+   "name": "Grant Sanderson",
+   "organisation": "3Blue1Brown",
+   "description": "Creator of the maths YouTube channel 3Blue1Brown, now documenting AI’s progress in mathematics.",
+   "milestone": "Economically valuable improvements from AI progress in math",
+   "definition": null,
+   "prediction_date": "2026-06-30",
+   "second_hand": false,
+   "summary": "Would be surprised, and a little disappointed, if AI’s progress in maths produced nothing economically valuable within five years. He won’t make a firm prediction.",
+   "how_derived": "He declines to commit to a date. His milestone is also narrower than general AI.",
+   "estimate": {},
+   "range": null,
+   "upper_bound": null,
+   "chances": [],
+   "statements": [
+    {
+     "quote": "It’s another one of these things where I’m not going to sit here and put a flag in the sand predicting that there will be. But it’d be a little bit disappointing and a little bit surprising if there weren’t, over the next five years, economically valuable improvements made that were directly referable to the AI progress in math.",
+     "said_by": "Grant Sanderson",
+     "second_hand": false,
+     "context": "Hedged expectation that AI math progress leaks into practical, economically valuable results within five years, explicitly not a firm prediction.",
+     "episode_title": "Grant Sanderson – AI and the future of math",
+     "episode_url": "https://www.dwarkesh.com/p/grant-sanderson-2",
+     "episode_date": "2026-06-30",
+     "timestamp": null
+    },
+    {
+     "quote": "Maybe there is a cycle all the way around where, five years from now, the LLMs will be doing that, but in a better way.",
+     "said_by": "Grant Sanderson",
+     "second_hand": false,
+     "context": "Speculative, hedged with maybe, that in five years LLMs could do the student-thinking jujitsu that good teachers do.",
+     "episode_title": "Grant Sanderson – AI and the future of math",
+     "episode_url": "https://www.dwarkesh.com/p/grant-sanderson-2",
+     "episode_date": "2026-06-30",
+     "timestamp": null
+    }
+   ]
+  }
+ ]
+}

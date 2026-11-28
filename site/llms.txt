@@ -1,0 +1,23 @@
+# AI timelines
+
+> When will AI match top human experts? Three linked pages by Alexander Saeri: a phone form for giving your own forecast, a live projector view of a group's forecasts, and a chart of what people working on AI have said about timelines on the Dwarkesh Podcast.
+
+The forecast target throughout is TED-AI (top-expert-dominating AI): an AI system at least as good as top human experts at virtually all cognitive tasks. Operationally, it could fully automate 95% of US remote-work jobs given the resources of a large tech company and three months to prepare. Definition from the AI Futures Project.
+
+## Pages
+
+- [Landing page](https://labs.aksaeri.com/ai/timelines/): what the three parts are and how they fit together.
+- [Expert timelines](https://labs.aksaeri.com/ai/timelines/experts/): timeline statements from the last 50 Dwarkesh Podcast episodes, one row per person, with the quotes behind each number. Link to one person with `?person=<id>` (ids are in the dataset), e.g. `?person=andrej-karpathy`. `?view=cdf` and `?view=pdf` show the spread of everyone's medians.
+- [Give your forecast](https://labs.aksaeri.com/ai/timelines/form/): a phone form that builds a five-point forecast (10%, 25%, median, 75%, 90%) for when TED-AI arrives.
+- [Live screen](https://labs.aksaeri.com/ai/timelines/screen/): projector view used during in-person sessions.
+
+## Data
+
+- [Expert timelines dataset (JSON)](https://labs.aksaeri.com/ai/timelines/experts/dataset.json): one entry per person with organisation, milestone, the years their own words support (each tagged "stated" or "converted"), stated ranges and chances, a one-line summary, and every supporting quote with its episode link, date and timestamp. Field notes and caveats are inside the file.
+
+## Notes for using the data
+
+- People forecast different milestones (AGI, automating AI research, superintelligence, household robots), so their medians are not directly comparable.
+- A year marked "converted" came from a relative statement such as "in five years", added to the episode's publication date.
+- Entries marked second_hand are someone else's account of a person's view.
+- Quotes are short excerpts for commentary. Cite the episode itself for anything beyond them.
