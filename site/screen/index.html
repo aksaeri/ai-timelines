@@ -813,7 +813,8 @@ function render(allSubs) {
   // follows Hide all and the legend boxes.
   {
     const QS = [0.10, 0.25, 0.50, 0.75, 0.90];
-    const yr = v => String(Math.round(v));
+    // Calendar year the quantile falls in (2027.7 = Sep 2027 → 2027)
+    const yr = v => String(Math.floor(v));
     const cells = vals => vals.map((v, i) => `<td class="${i === 2 ? 'q50' : ''}">${v}</td>`).join('');
     const nameCell = (name, swatch) =>
       `<td><span class="row-name"><span class="leg-swatch"${swatch ? ` style="background:${swatch}"` : ''}></span>${escapeHtml(name)}</span></td>`;
