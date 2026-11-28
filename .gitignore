@@ -15,3 +15,6 @@ Thumbs.db
 # Env (none used by this project, kept as a safety net)
 .env
 .env.local
+
+# Personal exports (own responses), not for the repo
+exports/
