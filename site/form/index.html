@@ -276,6 +276,7 @@
   }
   .foot a { color: var(--muted); text-decoration: none; }
   .foot a:hover { color: var(--accent); }
+  .name-note { margin: 8px 0 14px; }
 </style>
 </head>
 <body>
@@ -393,7 +394,8 @@
 
 <div class="submit-card">
   <label for="nameInput">Name or initials (optional)</label>
-  <input type="text" id="nameInput" maxlength="40" placeholder="e.g. AS" autocomplete="off">
+  <input type="text" id="nameInput" maxlength="40" placeholder="e.g. AS" autocomplete="off" aria-describedby="nameNote">
+  <div class="calibration name-note" id="nameNote">Other participants will see this next to your forecast on the shared screen. Leave it blank to stay anonymous.</div>
   <button class="primary" id="submitBtn" onclick="submitToGroup()">Submit to group</button>
   <div class="status" id="submitStatus"></div>
 </div>
